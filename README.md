@@ -75,6 +75,7 @@ bukangi-gugudan-winter/
 | --- | --- | --- |
 | 학교 이름·프로그램 이름 | `schoolName`, `programName` | `'○○초등학교'`, `'GRIP'` |
 | 첫 화면 제목·리본 글자 | `startTitle`, `startRibbon` | `'부캉이 구구단'`, `'겨울 부산 여행'` |
+| 만든이(첫 화면 아래 작은 글씨) | `credit` | `'만든이 · 금곡초등학교 교사 진보연 · …'` (비우면 안 보임) |
 | 이름 최대 글자 수 | `nameMax` | `10` |
 | 계절 그림 | `season` | `'winter'`(겨울) / `'summer'`(원래 여름 그림) |
 | 크리스마스 장식 | `christmas` | `true` / `false` |

@@ -22,6 +22,7 @@ const LS_ROOM = 'bukangi.battle.hostRoom';
 const { db } = initFirebase('host');
 
 document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = SCHOOL_MARK; });
+document.querySelectorAll('[data-credit]').forEach((el) => { el.textContent = (globalThis.GAME_CONFIG || {}).credit || ''; });
 
 // 선생님이 넣은 그림(부캉이·팀 캐릭터·장소 사진)이 실제로 있는지 확인
 const okImages = new Set();

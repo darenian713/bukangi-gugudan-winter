@@ -356,3 +356,7 @@ a, .link { color: var(--sea); }
 .team-pill { border: 3px solid var(--ink); }
 .banner { background: var(--ink); }
 .lead .ico { color: var(--ink); }
+
+/* 만든이(첫 화면 아래 작은 글씨) */
+.credit { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; word-break: keep-all; opacity: .85; }
+.credit:empty { display: none; }

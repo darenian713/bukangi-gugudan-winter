@@ -11,6 +11,7 @@ const SS_SESSION = 'bukangi.battle.session';
 const { db } = initFirebase('student');
 $('#nameMax').textContent = NAME_MAX;
 document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = SCHOOL_MARK; });
+document.querySelectorAll('[data-credit]').forEach((el) => { el.textContent = (globalThis.GAME_CONFIG || {}).credit || ''; });
 // 첫 화면: 아직 색이 정해지기 전이라 부캉이 그림(characterImage)을 그대로, 없으면 그린 부캉이
 $('#heroChar').innerHTML = CHARACTER_IMAGE ? `<img src="${escapeHtml(CHARACTER_IMAGE)}" alt="부캉이">` : charBadge({}, 110);
 

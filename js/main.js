@@ -95,6 +95,7 @@
   function initBranding() {
     const mark = `${C.schoolName} · ${C.programName}`;
     document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = mark; });
+    document.querySelectorAll('[data-credit]').forEach((el) => { el.textContent = C.credit || ''; el.hidden = !C.credit; });
     document.querySelectorAll('[data-start-title]').forEach((el) => { el.textContent = C.startTitle || C.gameTitle; });
     document.querySelectorAll('[data-start-ribbon]').forEach((el) => { el.textContent = C.startRibbon || ''; });
     document.title = `${C.startTitle || C.gameTitle} | ${mark}`;

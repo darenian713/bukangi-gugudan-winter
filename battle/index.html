@@ -21,6 +21,7 @@
       <a class="btn big" href="join.html" aria-label="학생: 태블릿으로 방 들어가기"><svg class="ico" aria-hidden="true"><use href="#i-tablet"></use></svg> 학생: 방 들어가기</a>
     </div>
     <p class="small"><a href="../" aria-label="혼자 하기 첫 화면으로">혼자 하기로 돌아가기</a></p>
+    <p class="credit" data-credit></p>
   </section>
   <!-- 설정·그림은 혼자 하기와 같은 파일을 씀 -->
   <script src="../js/config.js"></script>
@@ -32,6 +33,7 @@
     (function () {
       var C = window.GAME_CONFIG || {};
       document.querySelectorAll('[data-school]').forEach(function (el) { el.textContent = (C.schoolName || '') + ' · ' + (C.programName || ''); });
+      document.querySelectorAll('[data-credit]').forEach(function (el) { el.textContent = C.credit || ''; });
       var hero = document.getElementById('heroChar');
       hero.innerHTML = Scenes.character();
       if (C.characterImage) { var im = new Image(); im.onload = function () { hero.innerHTML = '<img src="' + im.src + '" alt="부캉이">'; }; im.src = '../' + C.characterImage; }
