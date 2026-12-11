@@ -11,6 +11,12 @@ window.GAME_CONFIG = {
   startTitle: '부캉이 구구단',      // 시작 화면 큰 제목
   startRibbon: '겨울 부산 여행',    // 제목 아래 빨간 리본 글자
   nameMax: 10,                      // 이름 최대 글자 수(이름은 꼭 적어야 들어갈 수 있음)
+
+  /* ── 계절 ─────────────────────────────────────────────
+   *  season    : 'winter' 눈 덮인 겨울 그림 | 'summer' 원래 그림
+   *  christmas : true면 트리·꼬마전구·리스 같은 크리스마스 장식을 함께 그림 */
+  season: 'winter',
+  christmas: true,
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
   characterImage: 'assets/bukangi.png',                       // 실시간 대결(battle)이 쓰는 그림

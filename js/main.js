@@ -6,6 +6,7 @@
   const T = C.timing;
   const $ = (id) => document.getElementById(id);
   const stops = () => [...C.places, C.ending];
+  const SCENE_OPTS = { season: C.season || 'summer', christmas: C.christmas !== false };
 
   /* ── 게임 상태(한 객체) ─────────────────────── */
   const state = {
@@ -183,7 +184,7 @@
       bg.style.backgroundImage = `url("${C.places[i].photo}")`;
     } else {
       bg.style.backgroundImage = '';
-      bg.innerHTML = Scenes.render(C.places[i].scene);
+      bg.innerHTML = Scenes.render(C.places[i].scene, SCENE_OPTS);
     }
   }
   function updatePlaceLabel() { $('placeLabel').innerHTML = `${ico('pin')}<span>${C.places[state.stageIndex].name}</span>`; }
@@ -463,7 +464,7 @@
     showScreen('ending');
     endingCanSkip = false;
     fanfareDone = false;
-    $('endingBg').innerHTML = Scenes.render('haeundae', { sunset: true });
+    $('endingBg').innerHTML = Scenes.render('ending', SCENE_OPTS);
     $('skyIcons').innerHTML = C.places
       .map((p, i) => `<span class="sky-icon" style="animation-delay:${(0.3 + i * 0.35).toFixed(2)}s" title="${p.name}" aria-label="${p.name}">${placeIco(p)}</span>`)
       .join('');
