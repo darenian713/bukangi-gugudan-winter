@@ -62,7 +62,7 @@ body {
 #app { position: fixed; inset: 0; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 input { user-select: text; -webkit-user-select: text; }
-h1, h2, h3 { font-family: var(--font-title); font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 700; margin: 0; letter-spacing: -0.01em; word-break: keep-all; }
 
 /* 선 아이콘(같은 굵기의 선) */
 .ico {
@@ -197,7 +197,7 @@ a.btn { text-decoration: none; }
 .start-ribbon { font-size: clamp(18px, 3.6vw, 23px); margin: -2px 0 0; display: inline-flex; align-items: center; gap: .45em; }
 .star-deco { fill: var(--star); stroke: var(--ink); stroke-width: 1.6; font-size: .9em; }
 .hero-char { width: 150px; height: 168px; animation: bob 1.8s ease-in-out infinite; }
-.hero-char svg, .hero-char img, .char svg, .char img, .map-owl svg, .map-owl img, .ending-char svg, .ending-char img {
+.hero-char svg, .hero-char img, .char svg, .char img, .map-owl svg, .map-owl img, .ending-char svg, .ending-char img, .result-char svg, .result-char img {
   width: 100%; height: 100%; display: block; object-fit: contain;
 }
 .name-form { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
@@ -532,7 +532,10 @@ a.btn { text-decoration: none; }
   width: min(820px, 100%); margin: 0 auto; padding: 50px 16px 32px;
   display: flex; flex-direction: column; gap: 16px;
 }
-.result-head { text-align: center; padding: 6px 56px 0; }
+.result-head { text-align: center; padding: 6px 56px 0; display: flex; flex-direction: column; align-items: center; }
+.result-char { width: 96px; height: 108px; margin-bottom: 2px; }
+.result-char.pop-in { animation: pop .5s ease-out; }
+.result-char.happy.pop-in { animation: pop .5s ease-out, bob 1.8s ease-in-out .5s infinite; }
 .result-head h2 { font-size: clamp(26px, 5vw, 40px); line-height: 1.3; }
 .result-head p {
   display: inline-block; margin: 10px 0 0; font-family: var(--font-title); font-weight: 700; font-size: 18px;

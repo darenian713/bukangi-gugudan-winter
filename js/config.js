@@ -49,13 +49,15 @@ window.GAME_CONFIG = {
    *  icon  : 실시간 대결 지도에 쓰는 아이콘(혼자 하기는 scene 이름에 맞는 선 아이콘을 씀)
    *  scene : 그림 종류(gamcheon, jagalchi, tower, gwangan, haeundae)
    *  photo : (선택) 선생님이 찍은 사진 경로. 파일이 있으면 그림 대신 사진이 배경이 됩니다.
+   *  rest  : (겨울판) 여기서 시간이 끝나면 결과 화면에 나오는 말
+   *          예) '눈사람을 만들고' → "부캉이가 광안대교에서 눈사람을 만들고 있어요."
    */
   places: [
-    { name: '감천문화마을',      short: '감천마을', icon: '🏘️', scene: 'gamcheon', photo: 'assets/stages/stage1.jpg' },
-    { name: '자갈치시장',        short: '자갈치',   icon: '🐟', scene: 'jagalchi', photo: 'assets/stages/stage2.jpg' },
-    { name: '용두산공원·부산타워', short: '부산타워', icon: '🗼', scene: 'tower',    photo: 'assets/stages/stage3.jpg' },
-    { name: '광안리·광안대교',    short: '광안대교', icon: '🌉', scene: 'gwangan',  photo: 'assets/stages/stage4.jpg' },
-    { name: '해운대 해수욕장',    short: '해운대',   icon: '🏖️', scene: 'haeundae', photo: 'assets/stages/stage5.jpg' },
+    { name: '감천문화마을',      short: '감천마을', icon: '🏘️', scene: 'gamcheon', photo: 'assets/stages/stage1.jpg', rest: '눈 덮인 계단을 오르고' },
+    { name: '자갈치시장',        short: '자갈치',   icon: '🐟', scene: 'jagalchi', photo: 'assets/stages/stage2.jpg', rest: '따끈한 어묵을 먹고' },
+    { name: '용두산공원·부산타워', short: '부산타워', icon: '🗼', scene: 'tower',    photo: 'assets/stages/stage3.jpg', rest: '함박눈 구경을 하고' },
+    { name: '광안리·광안대교',    short: '광안대교', icon: '🌉', scene: 'gwangan',  photo: 'assets/stages/stage4.jpg', rest: '눈사람을 만들고' },
+    { name: '해운대 해수욕장',    short: '해운대',   icon: '🏖️', scene: 'haeundae', photo: 'assets/stages/stage5.jpg', rest: '트리 불빛을 구경하고' },
   ],
   ending: { name: '바다', short: '바다', icon: '🌊' },
 

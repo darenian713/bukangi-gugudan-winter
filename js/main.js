@@ -563,14 +563,18 @@
     showScreen('result');
     Sound.music('menu');
     $('screen-result').classList.toggle('win', state.reachedEnd);
+    const rc = document.querySelector('.result-char');
+    rc.classList.toggle('happy', state.reachedEnd);
+    restartAnim(rc, 'pop-in');
     $('screen-result').scrollTop = 0;
 
     if (state.reachedEnd) {
-      $('resultTitle').textContent = `${C.characterName}가 무사히 바다로 돌아갔어요!`;
-      $('resultMsg').textContent = `${L.name} 단계 완주! 정말 대단해요.`;
+      $('resultTitle').textContent = WINTER ? '부산 겨울 여행 완주!' : `${C.characterName}가 무사히 바다로 돌아갔어요!`;
+      $('resultMsg').textContent = WINTER ? `${callName(state.playerName)} ${L.name} 단계 완주! 정말 대단해요.` : `${L.name} 단계 완주! 정말 대단해요.`;
     } else {
-      $('resultTitle').textContent = `${C.characterName}가 ${stop.short}에서 쉬고 있어요.`;
-      $('resultMsg').textContent = '다시 도와줄래?';
+      const rest = (WINTER && stop.rest) || '쉬고';
+      $('resultTitle').textContent = `${C.characterName}가 ${stop.short}에서 ${rest} 있어요.`;
+      $('resultMsg').textContent = WINTER ? `${callName(state.playerName)} 다시 도와줄래?` : '다시 도와줄래?';
     }
     $('reachText').innerHTML = state.reachedEnd ? `${ico('sea')} 바다까지 왔어요!` : `${ico('pin')} ${stop.short}까지 왔어요!`;
     renderMap($('resultMap'), state.reachedEnd ? n : state.stageIndex);
