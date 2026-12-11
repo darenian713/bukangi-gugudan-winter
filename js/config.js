@@ -144,6 +144,7 @@ window.GAME_CONFIG = {
       cheer:  'assets/bgm/winter-cheer.mp3',
       ending: 'assets/bgm/winter-ending.mp3',
     },
+    playerImage: 'assets/characters/bukangi.png',   // 학생 부캉이 그림(학생 색 동그라미 위에 올림). 비우면('') 색만 바꾼 그린 부캉이
     nameMax: 6,          // 별명 최대 글자 수
     pinFailLimit: 5,     // 비밀번호 연속 실패 허용 횟수
     pinLockSec: 30,      //   → 넘으면 기다리는 시간(초)

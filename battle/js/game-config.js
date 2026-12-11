@@ -11,6 +11,8 @@ export const SCHOOL_MARK = `${C.schoolName || '금곡초등학교'} · ${C.progr
 export const GAME_TITLE = C.gameTitle || '부캉이의 부산 여행';
 export const CHARACTER_NAME = C.characterName || '부캉이';
 export const CHARACTER_IMAGE = fromRoot(C.characterImage || '');
+/** 학생 한 명 한 명의 부캉이 그림(비우면 코드로 그린 부캉이를 몸 색만 바꿔 씀) */
+export const PLAYER_IMAGE = fromRoot(B.playerImage || '');
 export const SOLO_URL = '../';
 
 /** 계절 그림: config.js의 season·christmas를 그대로 따름(겨울판이면 눈 덮인 지도·명소) */

@@ -220,11 +220,13 @@ bukangi-gugudan-winter/
 | 고를 수 있는 단 | `battle.danChoices` | 2~9단(고학년용으로 11~19단도 넣을 수 있음) |
 | 팀 이름·색·그림 | `battle.teams` | 부캉이팀 / 온달이팀 / **동백팀 / 갈매기팀**(3·4번째 팀: 부산 시화·시조) |
 | 학생 부캉이 색 | `battle.playerColors` | 24색 |
+| 학생 부캉이 그림 | `battle.playerImage` | 산타 모자 부캉이(색 동그라미 위) |
 | 별명 길이, 비밀번호 잠금 | `battle.nameMax`, `pinFailLimit`, `pinLockSec` | 6글자, 5번, 30초 |
 
 - 겨울판(`season: 'winter'`)이면 TV 지도도 **눈 덮인 겨울 지도**(흰 땅, 겨울 바다, 눈 쌓인 소나무, 눈송이)가 되고, 명소 카드도 혼자 하기와 같은 겨울 그림으로 나옵니다. `season: 'summer'`면 원래 여름 지도입니다.
 - 명소·학교 이름·부캉이 그림은 혼자 하기 설정(`places`, `schoolName`, `characterImage`)을 그대로 씁니다. `assets/stages/stage1.jpg`~를 넣으면 대결 지도 카드도 사진으로 바뀝니다.
-- 겨울판은 `characterImage`가 `assets/characters/bukangi.png`(산타 모자 부캉이)라서 대결 첫 화면과 **부캉이팀 대표**가 그 그림으로 나옵니다. 학생 한 명 한 명은 색으로 구분해야 해서 코드로 그린 부캉이를 몸 색만 바꿔 쓰는데, 겨울판에서는 여기에도 **산타 모자**가 씌워집니다(`christmas: false`면 모자 없음).
+- 겨울판은 `characterImage`가 `assets/characters/bukangi.png`(산타 모자 부캉이)라서 대결 첫 화면과 **부캉이팀 대표**가 그 그림으로 나옵니다.
+- **학생 한 명 한 명**도 `battle.playerImage`(지금 산타 모자 부캉이)를 씁니다. 서로 구분되도록 **학생 색 동그라미 위에** 그림을 올리고, 팀전이면 바깥에 팀 색 테두리가 둘립니다. `playerImage: ''`로 비우면 예전처럼 코드로 그린 부캉이(몸 색만 다름, 겨울엔 산타 모자)가 나옵니다.
 - 온달이 그림은 아직 없어서 온달이팀은 주황색 부캉이로 나옵니다. 그림이 생기면 `assets/ondal.png`로 넣고 `teams`의 두 번째 줄을 `image: 'assets/ondal.png'`로 바꾸세요.
 
 ### 9-5. 교실 TV 배경음악

@@ -1,5 +1,5 @@
 // 공통 도우미: 이름 키, 비밀번호 해시, 부캉이 그림, 효과음
-import { CHARACTER_NAME } from './game-config.js';
+import { CHARACTER_NAME, PLAYER_IMAGE } from './game-config.js';
 
 /** 이름 정리: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸, 제어문자 제거 */
 export function normalizeName(name) {
@@ -87,7 +87,14 @@ function shade(hex, amt) {
  */
 export function charSvg({ color = '#4FA8EC', scarf = null, size = 48, image = null } = {}) {
   const w = size, h = size * 1.12, x = -w / 2, y = -h * 0.55;
-  const ring = scarf ? `<circle cx="0" cy="${(size * 0.05).toFixed(1)}" r="${(size * 0.56).toFixed(1)}" fill="${scarf}" stroke="#fff" stroke-width="${Math.max(2, size / 22).toFixed(1)}" opacity=".9"/>` : '';
+  const ring = scarf ? `<circle cx="0" cy="${(size * (PLAYER_IMAGE && !image ? 0.08 : 0.05)).toFixed(1)}" r="${(size * (PLAYER_IMAGE && !image ? 0.62 : 0.56)).toFixed(1)}" fill="${scarf}" stroke="#fff" stroke-width="${Math.max(2, size / 22).toFixed(1)}" opacity=".9"/>` : '';
+  // 학생 그림(config battle.playerImage): 학생 색 동그라미 위에 그림을 올려 색으로 구분
+  if (!image && PLAYER_IMAGE) {
+    const r = size * 0.5, cy = size * 0.08;
+    const ih = size * 0.92, iw = ih * 627 / 768;
+    return `${ring}<circle cx="0" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" stroke="#fff" stroke-width="${Math.max(2.5, size / 14).toFixed(1)}"/>` +
+      `<image href="${escapeHtml(PLAYER_IMAGE)}" x="${(-iw / 2).toFixed(1)}" y="${(cy + r * 0.86 - ih).toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="xMidYMid meet"/>`;
+  }
   if (image) return `${ring}<image href="${escapeHtml(image)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
   const colors = { body: color, dark: shade(color, -0.3), mid: shade(color, -0.15), light: shade(color, 0.3) };
   const art = typeof Scenes !== 'undefined' ? Scenes.character(colors) : '<svg viewBox="0 0 100 112"><ellipse cx="50" cy="62" rx="37" ry="42" fill="' + color + '"/></svg>';
