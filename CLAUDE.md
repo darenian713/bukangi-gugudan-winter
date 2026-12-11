@@ -20,4 +20,5 @@
 - **설정값은 여전히 `js/config.js`**: 대결 설정은 `GAME_CONFIG.battle`에, 학교 이름·명소·캐릭터는 혼자 하기와 같은 값을 그대로 읽는다(`battle/js/game-config.js`는 읽기만 하는 어댑터). Firebase 연결 값만 `js/firebase-config.js`에 둔다.
 - **그림 재사용**: 부캉이·명소 그림은 `js/scenes.js`(`Scenes.character(colors)`, `Scenes.render(scene)`)와 `assets/`를 쓴다. `Scenes.character()`를 인자 없이 부르면 원래 그림과 똑같아야 한다. 단, 겨울판(`season: 'winter'` + `christmas`)에서는 산타 모자만 더해진다(대결 학생 부캉이 포함).
 - **TV가 심판**: 판정·이동·순위는 TV 브라우저가 한다. 학생은 `answers/{key}`만 쓴다. 보안 규칙은 `battle/database.rules.json`(24시간 정리 기준 86400000은 `game-config.js`의 `ROOM_TTL_MS`와 맞춘다).
+- **겨울판 대결**: 지도·명소 그림은 `season`을 따른다(`game-config.js`의 `WINTER`, `SCENE_OPTS`). 대결 배경음악은 `assets/bgm/winter-*.mp3`(혼자 하기 겨울 음악 녹음).
 - 개발·테스트 도구는 `dev/`에만 둔다(npm 사용 가능, 배포에는 필요 없음).

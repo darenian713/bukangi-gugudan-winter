@@ -150,7 +150,7 @@ bukangi-gugudan-winter/
 - [x] '동작 줄이기' 설정이면 눈·반짝이·흔들림이 멈춘다
 - [x] 화면에 이모지가 하나도 없다(모두 직접 그린 아이콘)
 - [x] config.js 숫자만 바꿔 제한 시간·장소·눈 양·계절을 바꿀 수 있다(`season: 'summer'`면 원래 그림)
-- [x] 실시간 대결(`battle/` 파일은 그대로)도 산타 모자 부캉이로 나온다
+- [x] 실시간 대결도 산타 모자 부캉이, 겨울 지도·명소 그림, 겨울 배경음악으로 나온다
 
 ## 9. 실시간 대결 (교실 TV + 학생 태블릿)
 
@@ -212,6 +212,7 @@ bukangi-gugudan-winter/
 | 학생 부캉이 색 | `battle.playerColors` | 24색 |
 | 별명 길이, 비밀번호 잠금 | `battle.nameMax`, `pinFailLimit`, `pinLockSec` | 6글자, 5번, 30초 |
 
+- 겨울판(`season: 'winter'`)이면 TV 지도도 **눈 덮인 겨울 지도**(흰 땅, 겨울 바다, 눈 쌓인 소나무, 눈송이)가 되고, 명소 카드도 혼자 하기와 같은 겨울 그림으로 나옵니다. `season: 'summer'`면 원래 여름 지도입니다.
 - 명소·학교 이름·부캉이 그림은 혼자 하기 설정(`places`, `schoolName`, `characterImage`)을 그대로 씁니다. `assets/stages/stage1.jpg`~를 넣으면 대결 지도 카드도 사진으로 바뀝니다.
 - 겨울판은 `characterImage`가 `assets/characters/bukangi.png`(산타 모자 부캉이)라서 대결 첫 화면과 **부캉이팀 대표**가 그 그림으로 나옵니다. 학생 한 명 한 명은 색으로 구분해야 해서 코드로 그린 부캉이를 몸 색만 바꿔 쓰는데, 겨울판에서는 여기에도 **산타 모자**가 씌워집니다(`christmas: false`면 모자 없음).
 - 온달이 그림은 아직 없어서 온달이팀은 주황색 부캉이로 나옵니다. 그림이 생기면 `assets/ondal.png`로 넣고 `teams`의 두 번째 줄을 `image: 'assets/ondal.png'`로 바꾸세요.
@@ -222,11 +223,12 @@ TV 화면에서만 나오고 학생 태블릿에서는 나오지 않아요(20대
 
 | 곡 | 언제 | 파일 |
 | --- | --- | --- |
-| 대기 | 친구들이 들어오는 동안, 결과 화면 | `assets/bgm/lobby.mp3` ✅ (Seaside Morning) |
-| 게임 중 | 문제 푸는 동안(3·2·1 카운트다운부터) | `assets/bgm/play.mp3` ✅ (메인 곡) |
-| 막판 응원 | '모두 도착' 방식에서 남은 친구가 3명 이하일 때 | `assets/bgm/cheer.mp3` (없으면 게임 중 곡) |
-| 엔딩 | 모두 도착 박수 엔딩(한 번만, 조금 더 크게, 끝나면 대기 곡) | `assets/bgm/ending.mp3` ✅ (27초) |
+| 대기 | 친구들이 들어오는 동안, 결과 화면 | `assets/bgm/winter-lobby.mp3` (눈 오는 저녁, 63초) |
+| 게임 중 | 문제 푸는 동안(3·2·1 카운트다운부터) | `assets/bgm/winter-play.mp3` (썰매 방울 신나는 곡, 61초) |
+| 막판 응원 | '모두 도착' 방식에서 남은 친구가 3명 이하일 때 | `assets/bgm/winter-cheer.mp3` (게임 곡을 더 빠르게, 66초) |
+| 엔딩 | 모두 도착 박수 엔딩(한 번만, 조금 더 크게, 끝나면 대기 곡) | `assets/bgm/winter-ending.mp3` (종소리 + 마무리, 21초) |
 
+- 겨울 곡은 혼자 하기의 겨울 배경음악을 녹음해 만든 것이라 저작권 걱정이 없습니다. 원래 여름 곡(`lobby.mp3`, `play.mp3`, `ending.mp3`)도 폴더에 그대로 있어서, `js/config.js`의 `battle.music` 주소만 바꾸면 다시 쓸 수 있습니다.
 - 곡이 바뀔 때는 서서히 줄었다가 커지고, 반복할 때는 끝과 처음을 겹쳐서 끊기지 않아요.
 - TV 왼쪽 아래 **소리 버튼**: 🎵 음악+효과음 → 🔊 효과음만 → 🔇 끔 (그 TV에 저장).
 - 음악 크기는 `js/config.js`의 `battle.music.volume`(지금 0.35).

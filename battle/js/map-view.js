@@ -1,6 +1,7 @@
 // TV 부산 지도 + 부캉이 이동 표시 (SVG)
 import { MAP } from './map-data.js';
 import { charSvg, escapeHtml } from './common.js';
+import { WINTER, SCENE_OPTS } from './game-config.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -41,13 +42,45 @@ const BG = `
     <path d="M1080 300 l45 -78 l45 78 Z"/><path d="M250 330 l38 -64 l38 64 Z"/>
   </g>`;
 
+
+/** 겨울판 지도: 차가운 바다, 눈 덮인 땅, 눈 쌓인 소나무, 내리는 눈 */
+function snowDots(n, seed) {
+  let r = seed, out = '';
+  const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let k = 0; k < n; k++) out += `<circle cx="${(rnd() * 1600).toFixed(0)}" cy="${(rnd() * 900).toFixed(0)}" r="${(2 + rnd() * 4).toFixed(1)}"/>`;
+  return out;
+}
+function snowPine(x, y, s) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-6" y="0" width="12" height="18" fill="#7A5236"/>
+    <path d="M-46 4 L0 -56 L46 4 Z" fill="#2E7D5B"/><path d="M-36 -26 L0 -84 L36 -26 Z" fill="#358F68"/>
+    <path d="M-24 -12 Q0 -24 24 -12 L14 -26 Q0 -32 -14 -26 Z M-18 -48 Q0 -58 18 -48 L8 -64 Q0 -70 -8 -64 Z" fill="#fff"/>
+    <path d="M-46 4 Q0 -8 46 4 L38 -6 Q0 -16 -38 -6 Z" fill="#fff"/></g>`;
+}
+const BG_WINTER = `
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AA9DD"/><stop offset="1" stop-color="#173F8A"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#E6F1FB"/><stop offset="1" stop-color="#D3E5F5"/></linearGradient>
+    <pattern id="waves" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 20 q10 -8 20 0 t20 0 t20 0 t20 0" stroke="rgba(255,255,255,.3)" stroke-width="3" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sea)"/>
+  <rect width="1600" height="900" fill="url(#waves)"/>
+  <path d="M0 0 H1600 V520 C1520 560 1470 640 1400 690 C1320 740 1200 740 1100 745 C900 755 700 735 500 750
+           C300 765 150 740 0 760 Z" fill="url(#land)" stroke="#BFD8EE" stroke-width="12"/>
+  <ellipse cx="640" cy="850" rx="95" ry="34" fill="url(#land)" stroke="#BFD8EE" stroke-width="8"/>
+  <text x="640" y="859" font-size="22" text-anchor="middle" fill="#15245A" font-weight="700" opacity=".6">영도</text>
+  <g opacity=".95">${snowPine(585, 300, 1)}${snowPine(660, 312, 0.8)}${snowPine(1125, 300, 0.95)}${snowPine(288, 330, 0.8)}${snowPine(1480, 300, 0.85)}${snowPine(90, 560, 0.75)}</g>
+  <g fill="#fff" opacity=".75">${snowDots(140, 7)}</g>`;
+
 export class BusanMap {
   constructor(svg) {
     this.svg = svg;
     svg.setAttribute('viewBox', `0 0 ${MAP.width} ${MAP.height}`);
     svg.innerHTML = '';
     const bg = document.createElementNS(NS, 'g');
-    bg.innerHTML = BG;
+    bg.innerHTML = WINTER ? BG_WINTER : BG;
     svg.appendChild(bg);
     this.routeLayer = this.layer('route');
     this.landmarkLayer = this.layer('landmarks');
@@ -90,7 +123,8 @@ export class BusanMap {
     this.goal = goal;
     const { pts, total } = this.route;
     const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-    let html = `<path d="${d}" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    let html = (WINTER ? `<path d="${d}" stroke="#A9CBEA" stroke-width="40" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+               `<path d="${d}" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
                 <path d="${d}" stroke="#1E88E5" stroke-width="6" fill="none" stroke-dasharray="2 16" stroke-linecap="round"/>`;
     for (let c = 0; c <= goal; c++) {
       const p = this.cellPoint(c);
@@ -118,7 +152,7 @@ export class BusanMap {
       const cx = Math.max(10, Math.min(MAP.width - CW - 10, w.x - CW / 2));
       const pic = w.photo && this.photoOk.has(w.photo)
         ? `<image href="${escapeHtml(w.photo)}" x="${cx}" y="${cy}" width="${CW}" height="${CH}" preserveAspectRatio="xMidYMid slice"/>`
-        : (typeof Scenes !== 'undefined' ? Scenes.render(w.scene) : '').replace('<svg ', `<svg x="${cx}" y="${cy}" width="${CW}" height="${CH}" `);
+        : (typeof Scenes !== 'undefined' ? Scenes.render(w.scene, SCENE_OPTS) : '').replace('<svg ', `<svg x="${cx}" y="${cy}" width="${CW}" height="${CH}" `);
       lm += `<g class="lm-card">
         <clipPath id="clip${i}"><rect x="${cx}" y="${cy}" width="${CW}" height="${CH}" rx="16"/></clipPath>
         <rect x="${cx - 5}" y="${cy - 5}" width="${CW + 10}" height="${CH + 10}" rx="20" fill="#fff" filter="drop-shadow(0 4px 6px rgba(13,71,161,.25))"/>

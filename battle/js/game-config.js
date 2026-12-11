@@ -13,6 +13,10 @@ export const CHARACTER_NAME = C.characterName || '부캉이';
 export const CHARACTER_IMAGE = fromRoot(C.characterImage || '');
 export const SOLO_URL = '../';
 
+/** 계절 그림: config.js의 season·christmas를 그대로 따름(겨울판이면 눈 덮인 지도·명소) */
+export const WINTER = C.season === 'winter';
+export const SCENE_OPTS = { season: C.season || 'summer', christmas: C.christmas !== false };
+
 export const GAME_DEFAULTS = {
   mode: 'solo', teamCount: 2, dans: [2, 3, 4, 5, 6, 7, 8, 9], goal: 20, wrongRule: 'back',
   restSec: 2, timeLimitSec: 0, endRule: 'all', lateJoin: true,

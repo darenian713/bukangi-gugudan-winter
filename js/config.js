@@ -138,10 +138,11 @@ window.GAME_CONFIG = {
     music: {
       volume: 0.35,      // 음악 크기(0~1). 효과음이 잘 들리도록 작게
       endingBoost: 1.5,  // 엔딩 곡은 이 배수만큼 크게(0.35 × 1.5 ≈ 0.5)
-      lobby:  'assets/bgm/lobby.mp3',
-      play:   'assets/bgm/play.mp3',
-      cheer:  'assets/bgm/cheer.mp3',
-      ending: 'assets/bgm/ending.mp3',
+      // 겨울판 곡(혼자 하기 겨울 음악을 녹음한 것). 원래 여름 곡: lobby.mp3 / play.mp3 / ending.mp3
+      lobby:  'assets/bgm/winter-lobby.mp3',
+      play:   'assets/bgm/winter-play.mp3',
+      cheer:  'assets/bgm/winter-cheer.mp3',
+      ending: 'assets/bgm/winter-ending.mp3',
     },
     nameMax: 6,          // 별명 최대 글자 수
     pinFailLimit: 5,     // 비밀번호 연속 실패 허용 횟수
