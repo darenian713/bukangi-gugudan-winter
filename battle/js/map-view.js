@@ -144,7 +144,8 @@ export class BusanMap {
       const cell = Math.round((len / total) * goal);
       if (i > 0 && !this.landmarkAtCell.has(cell)) this.landmarkAtCell.set(cell, w.name);
       if (w.end) {
-        lm += `<g transform="translate(${w.x} ${w.y})"><text y="-34" font-size="64" text-anchor="middle">${w.icon}</text>
+        lm += `<g transform="translate(${w.x} ${w.y})"><circle cy="-56" r="40" fill="#fff" stroke="#15245A" stroke-width="5"/>
+          <use href="#i-sea" x="-26" y="-82" width="52" height="52" class="map-ico"/>
           <text y="70" font-size="34" font-weight="900" text-anchor="middle" class="map-label sea">${escapeHtml(w.name)} 도착!</text></g>`;
         continue;
       }
@@ -158,7 +159,10 @@ export class BusanMap {
         <rect x="${cx - 5}" y="${cy - 5}" width="${CW + 10}" height="${CH + 10}" rx="20" fill="#fff" filter="drop-shadow(0 4px 6px rgba(13,71,161,.25))"/>
         <g clip-path="url(#clip${i})">${pic}</g>
         <rect x="${cx}" y="${cy + CH - 38}" width="${CW}" height="38" fill="rgba(255,255,255,.88)" clip-path="url(#clip${i})"/>
-        <text x="${cx + CW / 2}" y="${cy + CH - 11}" font-size="24" font-weight="900" text-anchor="middle" fill="#12324A">${w.icon} ${escapeHtml(w.short)}</text>
+        ${(() => { // 명소 아이콘 + 이름을 가운데 정렬(글자 폭은 대략 24px)
+          const tw = [...w.short].length * 24, total = 28 + 6 + tw, x0 = cx + CW / 2 - total / 2;
+          return `<use href="#i-${w.scene}" x="${x0}" y="${cy + CH - 33}" width="28" height="28" class="map-ico"/>
+        <text x="${x0 + 34}" y="${cy + CH - 11}" font-size="24" font-weight="900" fill="#15245A" class="map-card-name">${escapeHtml(w.short)}</text>`; })()}
         <line x1="${w.x}" y1="${w.card === 'above' ? cy + CH + 5 : cy - 5}" x2="${w.x}" y2="${w.y + (w.card === 'above' ? -16 : 16)}" stroke="#fff" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/>
       </g>`;
       if (i === 0) lm += `<text x="${w.x}" y="${w.y + 48}" font-size="24" font-weight="900" text-anchor="middle" class="map-label">출발</text>`;

@@ -4,7 +4,7 @@ import { ref, get, set, onValue, onDisconnect, serverTimestamp } from './fb-sdk.
 import { NAME_MAX, PIN_FAIL_LIMIT, PIN_LOCK_SEC, PLAYER_COLORS, TEAM_PRESETS, MAX_DIGITS, SCHOOL_MARK, CHARACTER_IMAGE } from './game-config.js';
 import { rankPlayers, rankTeams, accuracy, arrivalStatus } from './referee.js';
 import {
-  $, show, normalizeName, charLength, toNameKey, fromNameKey, pinHash, escapeHtml, charBadge, sfx, vibrate,
+  $, show, normalizeName, charLength, toNameKey, fromNameKey, pinHash, escapeHtml, charBadge, sfx, vibrate, ico,
 } from './common.js';
 
 const SS_SESSION = 'bukangi.battle.session';
@@ -175,7 +175,7 @@ async function kickedOrClosed() {
   cleanup();
   notice('선생님이 내보냈어요. 다른 이름으로 다시 들어올 수 있어요.');
 }
-function closed() { cleanup(); notice('선생님이 방을 닫았어요. 고마워요! 🦈'); }
+function closed() { cleanup(); notice('선생님이 방을 닫았어요. 고마워요!'); }
 function cleanup() {
   unsubs.splice(0).forEach((u) => u());
   sessionStorage.removeItem(SS_SESSION);
@@ -238,10 +238,10 @@ function renderQuestion() {
     waitingQid = null; clearTimeout(waitTimer);
     const fb = $('#feedback');
     if (lr.ok) {
-      fb.textContent = '⭕ 정답! 한 칸 앞으로'; fb.className = 'feedback good';
+      fb.innerHTML = `${ico('circle')} 정답! 한 칸 앞으로`; fb.className = 'feedback good';
       sfx.correct(); vibrate(40);
     } else {
-      fb.textContent = `❌ 아쉬워요! 정답은 ${lr.answer}${lr.moved < 0 ? ' · 한 칸 뒤로' : ''}`; fb.className = 'feedback bad';
+      fb.innerHTML = `${ico('x')} 아쉬워요! 정답은 ${lr.answer}${lr.moved < 0 ? ' · 한 칸 뒤로' : ''}`; fb.className = 'feedback bad';
       sfx.wrong(); vibrate([80, 60, 80]);
       $('#qCard').classList.remove('shake'); void $('#qCard').offsetWidth; $('#qCard').classList.add('shake');
     }
@@ -332,12 +332,12 @@ function showArrived() {
   if (R.settings?.endRule === 'all') {
     watchClass();
     const left = R.players ? arrivalStatus({ players: R.players, presence: R.presence }).waiting.length : null;
-    $('#arrTitle').textContent = `🌊 ${me.finishedRank}번째로 바다에 왔어요!`;
-    $('#arrText').textContent = left ? `아직 오고 있는 친구 ${left}명! 다 같이 응원해요 📣` : '친구들을 응원해요 📣 모두 오면 다 같이 박수!';
+    $('#arrTitle').textContent = `${me.finishedRank}번째로 바다에 왔어요!`;
+    $('#arrText').textContent = left ? `아직 오고 있는 친구 ${left}명! 다 같이 응원해요!` : '친구들을 응원해요! 모두 오면 다 같이 박수!';
   } else {
-    $('#arrTitle').textContent = `🌊 ${me.finishedRank}등으로 도착!`;
+    $('#arrTitle').textContent = `${me.finishedRank}등으로 도착!`;
     $('#arrText').textContent = R.settings?.mode === 'team'
-      ? '멋져요! 우리 팀 친구들을 응원해요 📣'
+      ? '멋져요! 우리 팀 친구들을 응원해요!'
       : `정답 ${me.correct || 0}개! 다른 친구들을 응원해요.`;
   }
   if (handledResult !== 'arrived') { handledResult = 'arrived'; sfx.fanfare(); vibrate([100, 50, 100, 50, 200]); }
@@ -357,7 +357,7 @@ async function showDone() {
       const presence = (await get(ref(db, `rooms/${code}/presence`))).val() || {};
       const st = arrivalStatus({ players: all, presence });
       if (st.arrived > 0 && st.waiting.length === 0) {
-        $('#doneTitle').textContent = '🎉 우리 반 모두 바다에 도착! 👏';
+        $('#doneTitle').textContent = '우리 반 모두 바다에 도착!';
         sfx.fanfare(); setTimeout(() => sfx.clap(3), 600); vibrate([60, 60, 60, 60, 60]);
         return;
       }
@@ -369,9 +369,9 @@ async function showDone() {
       const ids = TEAM_PRESETS.slice(0, R.settings.teamCount).map((t) => t.id);
       const rt = rankTeams(R.teams, all, ids);
       const tr = rt.findIndex((t) => t.id === me.team) + 1;
-      title = `우리 팀 ${tr}등! ${tr === 1 ? '🏆' : '수고했어요'}`;
+      title = `우리 팀 ${tr}등! ${tr === 1 ? '최고예요!' : '수고했어요'}`;
     }
-    $('#doneTitle').textContent = myRank === 1 && R.settings?.mode !== 'team' ? '🏆 1등! 최고예요!' : title;
+    $('#doneTitle').textContent = myRank === 1 && R.settings?.mode !== 'team' ? '1등! 최고예요!' : title;
   } catch { /* 순위를 못 받아도 통계는 보여 줌 */ }
 }
 

@@ -1,19 +1,33 @@
 /* 부캉이 구구단 실시간 대결 */
+@font-face {
+  font-family: 'GmarketSans'; font-weight: 700; font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@master/GmarketSansBold.woff') format('woff');
+}
 :root {
-  /* 혼자 하기(css/style.css)와 같은 색·글꼴 */
-  --bg: #E1F5FE;
-  --ink: #12324A;
-  --muted: #546E7A;
-  --primary: #1E88E5;
-  --primary-dark: #1565C0;
-  --accent: #FF8A65;
+  /* 혼자 하기 겨울판(css/style.css)과 같은 색·글꼴: 하늘 파랑 · 남색 · 노랑 · 빨강 */
+  --bg: #EAF6FF;
+  --ink: #15245A;
+  --muted: #46578C;
+  --primary: #2F7FD8;
+  --primary-dark: #15245A;
+  --accent: #E5333F;
   --card: #ffffff;
-  --line: #B3E5FC;
-  --good: #43A047;
-  --bad: #E53935;
-  --sea: #1E88E5;
-  --font-title: 'Jua', 'Do Hyeon', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --line: #15245A;
+  --good: #2FBF71;
+  --bad: #E5333F;
+  --sea: #1F5FBF;
+  --star: #FFD43B;
+  --star-soft: #FFF3C4;
+  --ribbon: #E5333F;
+  --ribbon-dark: #B31F2A;
+  --ice: #8FD3FF;
+  --ice-soft: #EAF6FF;
+  --sky-top: #4FAEEA;
+  --sky-bottom: #CFEAFF;
+  --shadow: 0 8px 20px #15245A2E;
+  --shadow-sm: 0 4px 10px #15245A24;
+  --font-title: 'GmarketSans', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -233,3 +247,112 @@ body.tv { overflow: hidden; }
 .sound-fab { position: fixed; z-index: 31; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: 58px; width: 56px; height: 56px;
   border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.92); font-size: 26px; cursor: pointer; box-shadow: 0 3px 8px #0003; }
 .sound-fab.off { background: #ECEFF1; }
+
+
+/* =========================================================
+ *  겨울판 디자인(혼자 하기와 같은 모양): 남색 굵은 테두리, 노란 알약 버튼, 빨간 리본, 꼬마전구
+ * ========================================================= */
+body { background: linear-gradient(var(--sky-top), var(--sky-bottom)) fixed; }
+h1, h2, h3, h4, .btn, .room-code, .q, .ans, .keypad button, .rank-list, .cel-box, .pd-name, .pd-block, .landmark-toast, .timer, .me-name, .team-pill { font-weight: 700; }
+.ico { width: 1em; height: 1em; flex: none; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.map-ico { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.title { color: var(--ink); letter-spacing: -0.01em; word-break: keep-all;
+  text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff, 0 0 18px #FFD43BCC; }
+.ribbon { position: relative; display: inline-block; align-self: center; background: var(--ribbon); color: #fff; border: 3px solid var(--ink); border-radius: 8px;
+  padding: .28em 1.1em .22em; font-family: var(--font-title); font-weight: 700; font-size: clamp(18px, 2.6vw, 26px); white-space: nowrap; text-shadow: 0 2px 0 #15245A55; margin: -4px 1em 4px; }
+.ribbon::before, .ribbon::after { content: ''; position: absolute; top: 28%; bottom: -24%; width: .9em; background: var(--ribbon-dark); }
+.ribbon::before { right: 100%; margin-right: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 42% 50%); }
+.ribbon::after { left: 100%; margin-left: -3px; clip-path: polygon(0 0, 100% 0, 58% 50%, 100% 100%, 0 100%); }
+.school-mark { color: var(--ink); }
+.form-screen .school-mark, .center-screen > .school-mark { align-self: center; font-size: 15px; background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px; }
+.lead, .hint { color: var(--muted); }
+a, .link { color: var(--sea); }
+.lights { position: fixed; z-index: 0; left: 0; right: 0; top: 0; height: 44px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='44' viewBox='0 0 300 44'%3E%3Cpath d='M0 6Q75 30 150 6T300 6' fill='none' stroke='%2315245A' stroke-width='2.5'/%3E%3Ccircle cx='30' cy='25.7' r='11' fill='%23FF4D5E' opacity='.28'/%3E%3Crect x='26.5' y='12.7' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='30' cy='25.7' rx='5.5' ry='7.5' fill='%23FF4D5E' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='28.2' cy='22.7' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='75' cy='30.0' r='11' fill='%23FFD43B' opacity='.28'/%3E%3Crect x='71.5' y='17.0' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='75' cy='30.0' rx='5.5' ry='7.5' fill='%23FFD43B' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='73.2' cy='27.0' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='120' cy='25.7' r='11' fill='%233DDC84' opacity='.28'/%3E%3Crect x='116.5' y='12.7' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='120' cy='25.7' rx='5.5' ry='7.5' fill='%233DDC84' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='118.2' cy='22.7' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='180' cy='25.7' r='11' fill='%233BA7FF' opacity='.28'/%3E%3Crect x='176.5' y='12.7' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='180' cy='25.7' rx='5.5' ry='7.5' fill='%233BA7FF' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='178.2' cy='22.7' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='225' cy='30.0' r='11' fill='%23FF7AC8' opacity='.28'/%3E%3Crect x='221.5' y='17.0' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='225' cy='30.0' rx='5.5' ry='7.5' fill='%23FF7AC8' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='223.2' cy='27.0' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='270' cy='25.7' r='11' fill='%23FFA62B' opacity='.28'/%3E%3Crect x='266.5' y='12.7' width='7' height='6' rx='1.5' fill='%2315245A'/%3E%3Cellipse cx='270' cy='25.7' rx='5.5' ry='7.5' fill='%23FFA62B' stroke='%2315245A' stroke-width='1.8'/%3E%3Cellipse cx='268.2' cy='22.7' rx='1.6' ry='2.6' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") repeat-x 0 0 / 300px 44px; }
+
+/* 버튼: 흰 알약(보조), 노란 알약(주) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; border: 3px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink);
+  box-shadow: var(--shadow-sm); padding: 10px 22px; min-height: 52px; transition: transform .08s ease-out, background .12s; }
+.btn:active { transform: scale(.97); box-shadow: var(--shadow-sm); }
+.btn.big { border-radius: 999px; min-height: 64px; }
+.btn.primary { background: var(--star); color: var(--ink); box-shadow: var(--shadow-sm); }
+.btn.primary:active { background: #F5C518; }
+.btn.danger { color: var(--ribbon-dark); border-color: var(--ribbon); box-shadow: var(--shadow-sm); }
+.btn.small { min-height: 40px; padding: 4px 14px; }
+.btn:focus-visible, .keypad button:focus-visible { outline: 4px solid var(--ribbon); outline-offset: 3px; }
+
+/* 카드 */
+.card, .room-card, .q-card, .cel-box, .manage-dlg, .side { border-color: var(--ink); }
+.card { border-width: 4px; border-radius: 24px; box-shadow: var(--shadow); }
+.room-card { border: 4px solid var(--ink); box-shadow: var(--shadow); }
+.room-code { color: var(--ink); font-variant-numeric: tabular-nums; }
+.join-url { color: var(--sea); }
+.set-row { border-top: 2px dashed #C9D6EE; }
+.seg button, .dans button { border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); padding: 5px 12px; }
+.seg button.on, .dans button.on { background: var(--star); color: var(--ink); border-color: var(--ink); }
+.p-row { border: 3px solid var(--ink); }
+.p-row .p-acts button { background: var(--ice-soft); border: 2px solid var(--ink); color: var(--ink); display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; font-size: 18px; }
+.team-col { border-width: 4px; box-shadow: var(--shadow-sm); }
+.lobby-head h2 span { color: var(--sea); }
+
+/* TV 게임 */
+.map-wrap { background: linear-gradient(#FFFFFF 50%, #173F8A 50%); }
+.side { border-left: 4px solid var(--ink); }
+.mini-room b { color: var(--ink); }
+.timer { display: inline-flex; align-items: center; gap: .25em; font-variant-numeric: tabular-nums; }
+.timer.hurry { color: var(--ribbon); }
+.rank-list li { background: #fff; border: 3px solid var(--ink); }
+.rank-list .rk { color: var(--ink); }
+.tb-bar, .ab-bar { border: 2px solid var(--ink); background: #fff; }
+.all-board { background: var(--ice-soft); border: 3px solid var(--ink); }
+.ab-head b { color: var(--ink); }
+.ab-cheer { color: var(--ribbon-dark); display: flex; align-items: center; gap: .3em; }
+.landmark-toast { border: 4px solid var(--ink); display: inline-flex; align-items: center; gap: .3em; }
+.countdown { background: #0B1640B3; }
+.countdown div { color: var(--star); -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+.celebrate { background: #0B164055; }
+.cel-box { border: 6px solid var(--ink); box-shadow: var(--shadow); }
+.cel-sub { color: var(--sea); }
+.toast { background: var(--ink); border: 3px solid #fff; }
+.sound-fab { border: 3px solid var(--ink); background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 28px; }
+.sound-fab.off { background: var(--ice-soft); color: var(--muted); }
+.brand-badge { color: #fff; background: var(--ink); }
+
+/* 결과 */
+.pd-block { border: 4px solid var(--ink); border-bottom: 0; }
+.pd1 .pd-block { background: var(--star); color: var(--ink); }
+.pd2 .pd-block { background: #C9D6EE; color: var(--ink); }
+.pd3 .pd-block { background: #F2A46B; color: var(--ink); }
+.tr-card { box-shadow: var(--shadow-sm); }
+.tr-card span { display: inline-flex; align-items: center; gap: .3em; }
+.result-table { border: 4px solid var(--ink); border-collapse: separate; border-spacing: 0; }
+.result-table th { background: var(--ice-soft); color: var(--ink); }
+.result-table th, .result-table td { border-bottom: 2px solid #C9D6EE; }
+.all-done { background: linear-gradient(#4FAEEAF5, #CFEAFFF5); }
+.ad-title { color: var(--ink); text-shadow: 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff, 0 0 18px #FFD43BCC; }
+.ad-friend span { border: 2px solid var(--ink); }
+
+/* 학생 */
+.field { border: 3px solid var(--ink); background: var(--ice-soft); color: var(--ink); border-radius: 18px; }
+.field:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 4px var(--star); }
+.room-chip { border: 3px solid var(--ink); }
+.st-name { color: var(--ink); }
+.progress { border: 3px solid var(--ink); }
+.progress i { background: linear-gradient(90deg, var(--ice), #4FAEEA); }
+.q-card { border: 4px solid var(--ink); box-shadow: var(--shadow); }
+.q { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ans { color: var(--ink); border-bottom: 4px dashed #8FA0C8; }
+.feedback { display: flex; align-items: center; justify-content: center; gap: .3em; }
+.keypad button { border: 3px solid var(--ink); color: var(--ink); box-shadow: var(--shadow-sm); border-radius: 20px; transition: transform .06s ease-out, background .06s; }
+.keypad button:active { transform: scale(.97); background: var(--ice-soft); box-shadow: var(--shadow-sm); }
+.keypad .k-del { font-size: clamp(28px, 7vw, 40px); display: grid; place-items: center; }
+.keypad .k-ok { background: var(--star); color: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-sm); }
+.keypad .k-ok:active { background: #F5C518; }
+.rest { background: #EAF6FFF0; }
+.rest b { color: var(--ink); }
+.stats b { color: var(--ink); }
+.celebrate-st .title { color: var(--ink); }
+.team-pill { border: 3px solid var(--ink); }
+.banner { background: var(--ink); }
+.lead .ico { color: var(--ink); }

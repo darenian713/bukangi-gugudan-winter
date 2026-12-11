@@ -14,7 +14,7 @@ import {
 import { BusanMap } from './map-view.js';
 import { Bgm } from './bgm.js';
 import {
-  $, show, escapeHtml, fromNameKey, toNameKey, normalizeName, charLength, charBadge, sfx, setSound, soundOn, imageExists,
+  $, show, escapeHtml, fromNameKey, toNameKey, normalizeName, charLength, charBadge, sfx, setSound, soundOn, imageExists, ico,
 } from './common.js';
 import qrcode from '../vendor/qrcode.mjs';
 
@@ -346,14 +346,14 @@ $('#btnClose2').onclick = closeRoom;
 // 소리 버튼: 🎵 음악+효과음 → 🔊 효과음만 → 🔇 끔 (혼자 하기와 같은 순서, 이 TV에 저장)
 const bgm = new Bgm(MUSIC.tracks, MUSIC.volume, MUSIC.endingBoost);
 const SOUND_MODES = {
-  all: { icon: '🎵', label: '음악과 효과음 켜짐 (누르면 음악 끄기)', toast: '🎵 음악 + 효과음' },
-  sfx: { icon: '🔊', label: '효과음만 켜짐 (누르면 모두 끄기)', toast: '🔊 효과음만' },
-  off: { icon: '🔇', label: '소리 꺼짐 (누르면 모두 켜기)', toast: '🔇 소리 끔' },
+  all: { icon: 'music', label: '음악과 효과음 켜짐 (누르면 음악 끄기)', toast: '음악 + 효과음' },
+  sfx: { icon: 'sound', label: '효과음만 켜짐 (누르면 모두 끄기)', toast: '효과음만' },
+  off: { icon: 'mute', label: '소리 꺼짐 (누르면 모두 켜기)', toast: '소리 끔' },
 };
 function updateSoundBtn() {
   const m = SOUND_MODES[bgm.mode];
   setSound(bgm.mode !== 'off');
-  $('#btnSound').textContent = m.icon;
+  $('#btnSound').innerHTML = ico(m.icon);
   $('#btnSound').setAttribute('aria-label', m.label);
   $('#btnSound').classList.toggle('off', bgm.mode === 'off');
 }
@@ -464,9 +464,9 @@ function playerRow(k, p, { teamBtn }) {
     <span class="p-name">${escapeHtml(p.name)}</span>
     ${teamBtn && team ? `<button class="chip" data-act="team" style="background:${team.color}" title="눌러서 팀 옮기기">${escapeHtml(team.name)}</button>` : ''}
     <span class="p-acts">
-      <button data-act="rename" title="이름 바꾸기">✏️</button>
-      <button data-act="pin" title="비밀번호 초기화">🔑</button>
-      <button data-act="kick" title="내보내기">🚪</button>
+      <button data-act="rename" title="이름 바꾸기" aria-label="이름 바꾸기">${ico('pencil')}</button>
+      <button data-act="pin" title="비밀번호 초기화" aria-label="비밀번호 초기화">${ico('key')}</button>
+      <button data-act="kick" title="내보내기" aria-label="내보내기">${ico('exit')}</button>
     </span></div>`;
 }
 function bindRows(box) {
@@ -536,7 +536,7 @@ function renderLobby(s) {
   } else {
     box.className = 'lobby-list';
     box.innerHTML = list.map(([k, p]) => playerRow(k, p, { teamBtn: false })).join('') ||
-      '<p class="hint big-hint">친구들이 들어오면 여기에 이름이 나타나요 🦈</p>';
+      '<p class="hint big-hint">친구들이 들어오면 여기에 이름이 나타나요</p>';
   }
 }
 
@@ -579,7 +579,7 @@ function renderPlay(s) {
         const lm = map.landmarkAtCell?.get(p.position);
         if (lm && p.position < s.goal && !announcedLandmarks.has(lm)) {
           announcedLandmarks.add(lm);
-          landmarkToast(`📍 ${p.name} — ${lm}`);
+          landmarkToast(`${p.name} — ${lm}`);
         }
       }
       if (p.finishedRank && !before.finishedRank) celebrate(`${p.name} 도착!`, s.endRule === 'all' ? `${p.finishedRank}번째로 바다에 왔어요` : `${p.finishedRank}등!`, PLAYER_COLORS[p.color], team(p)?.color);
@@ -597,7 +597,7 @@ function renderPlay(s) {
   const ranked = rankPlayers(ps);
   $('#rankList').innerHTML = ranked.slice(0, 5).map((p, i) => `
     <li class="${isOnline(p.key) ? '' : 'offline'}">
-      <span class="rk">${p.finishedRank ? '🏁' : i + 1}</span>
+      <span class="rk">${p.finishedRank ? ico('flag') : i + 1}</span>
       ${charBadge({ color: PLAYER_COLORS[p.color] || '#999', scarf: team(p)?.color }, 34)}
       <span class="nm">${escapeHtml(p.name)}</span>
       <span class="ps">${p.position || 0}<small>/${s.goal}</small></span>
@@ -606,7 +606,7 @@ function renderPlay(s) {
     const rt = rankTeams(room.teams, ps, teamIds());
     $('#teamBoard').innerHTML = rt.map((t) => `
       <div class="tb-row" style="--tc:${t.color}">
-        <span class="tb-name">${t.finishedRank ? '🏁 ' : ''}${escapeHtml(t.name)}</span>
+        <span class="tb-name">${t.finishedRank ? ico('flag') + ' ' : ''}${escapeHtml(t.name)}</span>
         <span class="tb-bar"><i style="width:${Math.min(100, (t.avgPosition / s.goal) * 100)}%"></i></span>
         <span class="tb-val">${t.avgPosition.toFixed(1)}</span>
       </div>`).join('');
@@ -625,8 +625,8 @@ function renderAllBoard(s) {
   const { arrived, active, waiting } = arrivalStatus(room);
   const names = waiting.map((k) => players()[k]?.name).filter(Boolean);
   const cheer = arrived > 0 && names.length > 0 && names.length <= 3
-    ? `<div class="ab-cheer">📣 ${names.map(escapeHtml).join(', ')} 친구를 다 같이 응원해요!</div>` : '';
-  box.innerHTML = `<div class="ab-head">🌊 바다 도착 <b>${arrived}</b> / ${active}명</div>
+    ? `<div class="ab-cheer">${ico('megaphone')} ${names.map(escapeHtml).join(', ')} 친구를 다 같이 응원해요!</div>` : '';
+  box.innerHTML = `<div class="ab-head">${ico('sea')} 바다 도착 <b>${arrived}</b> / ${active}명</div>
     <div class="ab-bar"><i style="width:${active ? (arrived / active) * 100 : 0}%"></i></div>${cheer}`;
 }
 
@@ -635,11 +635,11 @@ function renderTimer(now) {
   if (!room) return;
   if (room.endsAt && room.status === 'playing') {
     const left = Math.max(0, Math.ceil((room.endsAt - now) / 1000));
-    el.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    el.innerHTML = `${ico('clock')} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     el.classList.toggle('hurry', left <= 30);
   } else if (room.startedAt && room.status === 'playing') {
     const t = Math.max(0, Math.floor((now - room.startedAt) / 1000));
-    el.textContent = `⏱ ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    el.innerHTML = `${ico('clock')} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
     el.classList.remove('hurry');
   } else el.textContent = '';
 }
@@ -647,7 +647,7 @@ function renderTimer(now) {
 let lmTimer = null;
 function landmarkToast(text) {
   const el = $('#landmarkToast');
-  el.textContent = text; el.hidden = false;
+  el.innerHTML = `${ico('pin')} ${escapeHtml(text)}`; el.hidden = false;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   sfx.landmark();
   clearTimeout(lmTimer); lmTimer = setTimeout(() => { el.hidden = true; }, 2200);
@@ -701,8 +701,8 @@ function renderResult(s) {
   const ps = players();
   const ranked = rankPlayers(ps);
   const tm = (p) => TEAM_PRESETS.find((t) => t.id === p.team);
-  const reason = { time: '⏰ 시간 끝!', teacher: '게임 끝!', arrived: '🌊 바다 도착!', all: '모두 함께 바다에 도착!' }[room.endReason] || '게임 끝!';
-  $('#resultTitle').textContent = room.endReason === 'all' ? `🎉 ${reason} 👏` : `🏆 ${reason}`;
+  const reason = { time: '시간 끝!', teacher: '게임 끝!', arrived: '바다 도착!', all: '모두 함께 바다에 도착!' }[room.endReason] || '게임 끝!';
+  $('#resultTitle').textContent = reason;
   const steps = [1, 0, 2]; // 2등, 1등, 3등 순으로 배치
   if (s.mode === 'team') {
     const rt = rankTeams(room.teams, ps, teamIds());
@@ -716,7 +716,7 @@ function renderResult(s) {
       const mvp = teamMvp(ps, t.id);
       return `<div class="tr-card" style="--tc:${t.color}"><b>${i + 1}등 ${escapeHtml(t.name)}</b>
         <span>평균 ${t.avgPosition.toFixed(1)}칸 · ${t.members}명 · 정답 ${t.correctSum}개</span>
-        <span>⭐ MVP: ${mvp ? `${escapeHtml(mvp.name)} (${mvp.correct || 0}개)` : '-'}</span></div>`;
+        <span>${ico('star')} MVP: ${mvp ? `${escapeHtml(mvp.name)} (${mvp.correct || 0}개)` : '-'}</span></div>`;
     }).join('')}</div>`;
   } else {
     $('#podium').innerHTML = steps.map((i) => ranked[i] ? `
@@ -735,7 +735,7 @@ function renderResult(s) {
   $('#resultBody').innerHTML = ranked.map((p, i) => `<tr>
     <td>${shown[i]}</td><td>${escapeHtml(p.name)}</td>
     ${s.mode === 'team' ? `<td>${escapeHtml(tm(p)?.name || '-')}</td>` : ''}
-    <td>${p.finishedRank ? `🏁 ${p.finishedRank}번째 도착` : `${p.position || 0}칸`}</td>
+    <td>${p.finishedRank ? `${ico('flag')} ${p.finishedRank}번째 도착` : `${p.position || 0}칸`}</td>
     <td>${p.correct || 0}</td><td>${Math.round(accuracy(p) * 100)}%</td></tr>`).join('');
 }
 

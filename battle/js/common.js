@@ -102,6 +102,9 @@ export function charSvg({ color = '#4FA8EC', scarf = null, size = 48, image = nu
     .replace('aria-label="부캉이"', `aria-label="${escapeHtml(CHARACTER_NAME)}"`);
 }
 
+/** 선 아이콘(battle/js/icons.js가 넣은 그림 모음) */
+export const ico = (name, cls) => (globalThis.Ico ? globalThis.Ico(name, cls) : '');
+
 /** 독립 SVG로 감싼 부캉이(HTML 안에 넣을 때) */
 export function charBadge(opts = {}, px = 64) {
   return `<svg viewBox="-30 -33 60 66" width="${px}" height="${(px * 66 / 60).toFixed(0)}" aria-hidden="true">${charSvg({ ...opts, size: 50 })}</svg>`;
