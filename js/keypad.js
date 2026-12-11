@@ -10,7 +10,7 @@ const Keypad = (() => {
   const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'back', '0', 'ok'];
 
   function keyHTML(k) {
-    if (k === 'back') return '<button type="button" tabindex="-1" class="key back" data-key="back" aria-label="한 글자 지우기 (길게 누르면 모두 지우기)">←</button>';
+    if (k === 'back') return '<button type="button" tabindex="-1" class="key back" data-key="back" aria-label="한 글자 지우기 (길게 누르면 모두 지우기)"><svg class="ico" aria-hidden="true"><use href="#i-backspace"></use></svg></button>';
     if (k === 'ok') return '<button type="button" tabindex="-1" class="key ok" data-key="ok" aria-label="확인">확인</button>';
     return `<button type="button" tabindex="-1" class="key" data-key="${k}" aria-label="${k}">${k}</button>`;
   }

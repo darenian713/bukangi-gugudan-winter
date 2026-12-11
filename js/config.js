@@ -20,16 +20,18 @@ window.GAME_CONFIG = {
    *  perPlace      : 한 장소에서 맞혀야 하는 정답 수
    *  time          : 한 판 전체 시간(초)
    *  rangeLabel    : (선택) 카드에 보이는 범위 문구
+   *  (단계 카드의 눈꽃 아이콘 수는 단계 순서대로 1·2·3개로 자동으로 나옵니다.)
    */
   levels: [
-    { id: 'lv1', name: '초등 저학년', icon: '🐣', minDan: 2,  maxDan: 9,  minMul: 1, maxMul: 9, perPlace: 3, time: 75 },
-    { id: 'lv2', name: '초등 중학년', icon: '🐥', minDan: 2,  maxDan: 9,  minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
-    { id: 'lv3', name: '초등 고학년', icon: '🦉', minDan: 2,  maxDan: 15, minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
+    { id: 'lv1', name: '초등 저학년', minDan: 2,  maxDan: 9,  minMul: 1, maxMul: 9, perPlace: 3, time: 75 },
+    { id: 'lv2', name: '초등 중학년', minDan: 2,  maxDan: 9,  minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
+    { id: 'lv3', name: '초등 고학년', minDan: 2,  maxDan: 15, minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
   ],
 
   /* ── 명소 5곳(순서대로 이동) ──────────────────────────
    *  name  : 전체 이름        short : 지도·문구에 쓰는 짧은 이름
-   *  icon  : 지도 아이콘       scene : 그림 종류(gamcheon, jagalchi, tower, gwangan, haeundae)
+   *  icon  : 실시간 대결 지도에 쓰는 아이콘(혼자 하기는 scene 이름에 맞는 선 아이콘을 씀)
+   *  scene : 그림 종류(gamcheon, jagalchi, tower, gwangan, haeundae)
    *  photo : (선택) 선생님이 찍은 사진 경로. 파일이 있으면 그림 대신 사진이 배경이 됩니다.
    */
   places: [

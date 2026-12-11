@@ -46,6 +46,14 @@
   }
   function clearPending() { pending.forEach(clearTimeout); pending = []; heldWhilePaused = []; }
   function restartAnim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  /* 선 아이콘(index.html 맨 위 아이콘 모음) */
+  const ico = (name, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+  const placeIco = (p) => ico(p.scene || 'sea');
+  function starsHTML(on, total) {
+    let h = '';
+    for (let i = 0; i < total; i++) h += ico('star', i < on ? 'star on' : 'star');
+    return h;
+  }
 
   /* ── 이미지(부캉이·장소 사진) 있으면 사용 ──────── */
   let hasCharImg = false;
@@ -80,7 +88,6 @@
     document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = mark; });
     document.querySelectorAll('[data-title]').forEach((el) => { el.textContent = C.gameTitle; });
     document.title = `${C.gameTitle} – 구구단 | ${mark}`;
-    $('startBg').innerHTML = Scenes.render('haeundae');
     refreshCharacters();
   }
   function goLevelSelect() {
@@ -91,21 +98,19 @@
   }
 
   /* ── 단계 선택 ─────────────────────────────── */
-  const LV_COLORS = [['#66BB6A', '#388E3C'], ['#29B6F6', '#0277BD'], ['#7E57C2', '#4527A0'], ['#FFA726', '#E65100'], ['#EF5350', '#B71C1C']];
   function rangeText(lv) { return lv.rangeLabel || `${lv.minDan}~${lv.maxDan}단`; }
   function renderLevels() {
     $('helloText').textContent = state.playerName ? `${state.playerName}, 반가워요! 어느 단계로 떠나 볼까요?` : '어느 단계로 떠나 볼까요?';
     $('levelGrid').innerHTML = C.levels.map((lv, i) => {
       const best = Records.getBest(lv.id);
-      const [c, d] = LV_COLORS[i % LV_COLORS.length];
-      return `<button type="button" class="level-card" data-idx="${i}" style="--lv:${c};--lv-dark:${d}"
+      return `<button type="button" class="level-card" data-idx="${i}"
           aria-label="${i + 1}단계 ${lv.name}, ${rangeText(lv)}, ${lv.time}초">
-        <span class="lv-icon">${lv.icon || '⭐'}</span>
+        <span class="lv-icon" aria-hidden="true">${ico('snow').repeat(i + 1)}</span>
         <span class="lv-step">${i + 1}단계</span>
         <span class="lv-name">${lv.name}</span>
         <span class="lv-range">${rangeText(lv)} · ${lv.time}초</span>
         <span class="lv-sub">명소마다 ${lv.perPlace}문제 · 모두 ${lv.perPlace * C.places.length}문제</span>
-        <span class="lv-best">${best ? `🏅 최고 ${best.score}점` : ''}</span>
+        <span class="lv-best">${best ? `${ico('trophy')} 최고 ${best.score}점` : ''}</span>
       </button>`;
     }).join('');
   }
@@ -116,7 +121,7 @@
     const n = pts.length - 1;
     el.innerHTML = `<div class="map-track">
       <div class="map-line"><div class="map-line-fill"></div></div>
-      ${pts.map((p, i) => `<div class="map-node" style="left:${(i / n) * 100}%"><span class="map-dot">${p.icon}</span><span class="map-name">${p.short}</span></div>`).join('')}
+      ${pts.map((p, i) => `<div class="map-node" style="left:${(i / n) * 100}%"><span class="map-dot">${placeIco(p)}${ico('check', 'map-check')}</span><span class="map-name">${p.short}</span></div>`).join('')}
       <div class="map-owl" data-char>${charHTML()}</div>
     </div>`;
     updateMap(el, idx);
@@ -144,7 +149,7 @@
       bg.innerHTML = Scenes.render(C.places[i].scene);
     }
   }
-  function updatePlaceLabel() { $('placeLabel').textContent = `📍 ${C.places[state.stageIndex].name}`; }
+  function updatePlaceLabel() { $('placeLabel').innerHTML = `${ico('pin')}<span>${C.places[state.stageIndex].name}</span>`; }
   function updateProgressDots() {
     const need = state.level.perPlace;
     let html = '';
@@ -168,10 +173,10 @@
     box.classList.remove('ok', 'bad');
     box.classList.toggle('empty', !v);
   }
-  function showFeedback(kind, text) {
+  function showFeedback(kind, html) {
     const f = $('feedback');
     f.className = 'feedback ' + kind;
-    f.textContent = text;
+    f.innerHTML = html;
   }
   function hideFeedback() { $('feedback').className = 'feedback'; }
   function charReact(kind) {
@@ -287,13 +292,13 @@
       state.score += S.comboBonus;
       state.comboBonusTotal += S.comboBonus;
       const c = $('comboText');
-      c.textContent = `🔥 ${state.combo}연속 정답! +${S.comboBonus}`;
+      c.innerHTML = `${ico('star')} ${state.combo}연속 정답! +${S.comboBonus}`;
       restartAnim(c, 'show');
       Sound.play('combo');
     }
     state.correctAtPlace++;
     $('answerBox').classList.add('ok');
-    showFeedback('ok', '⭕ 정답!');
+    showFeedback('ok', `${ico('circle')} 정답!`);
     Sound.play('correct');
     charReact('happy');
     updateScore();
@@ -316,7 +321,7 @@
     box.textContent = q.answer;
     box.classList.remove('empty', 'ok');
     restartAnim(box, 'bad');
-    showFeedback('bad', `❌ 정답은 ${q.answer}`);
+    showFeedback('bad', `${ico('x')} 정답은 ${q.answer}`);
     Sound.play('wrong');
     charReact('sad');
     later(nextQuestion, T.wrongRevealMs);
@@ -345,7 +350,7 @@
       updatePlaceLabel();
       updateProgressDots();
       const a = $('arriveText');
-      a.textContent = `${p.icon} ${p.short} 도착!`;
+      a.textContent = `${p.short} 도착!`;
       restartAnim(a, 'show');
       wrapEl.className = 'char-wrap enter-start';
       void wrapEl.offsetWidth;
@@ -409,7 +414,7 @@
       playEnding();
     } else {
       Sound.play('timeup');
-      showFeedback('bad', '⏰ 시간 끝!');
+      showFeedback('bad', `${ico('clock')} 시간 끝!`);
       later(showResult, 1200);
     }
   }
@@ -423,7 +428,7 @@
     fanfareDone = false;
     $('endingBg').innerHTML = Scenes.render('haeundae', { sunset: true });
     $('skyIcons').innerHTML = C.places
-      .map((p, i) => `<span class="sky-icon" style="animation-delay:${(0.3 + i * 0.35).toFixed(2)}s" title="${p.name}" aria-label="${p.name}">${p.icon}</span>`)
+      .map((p, i) => `<span class="sky-icon" style="animation-delay:${(0.3 + i * 0.35).toFixed(2)}s" title="${p.name}" aria-label="${p.name}">${placeIco(p)}</span>`)
       .join('');
     const mover = $('endingCharMove');
     mover.style.animation = 'none';
@@ -431,7 +436,7 @@
     void mover.offsetWidth;
     mover.style.animation = '';
     const msg = $('endingMsg');
-    msg.innerHTML = `🌊 ${C.characterName}가 무사히<br>바다로 돌아갔어요!`;
+    msg.innerHTML = `${C.characterName}가 무사히<br>바다로 돌아갔어요!`;
     msg.style.animation = 'none';
     void msg.offsetWidth;
     msg.style.animation = '';
@@ -497,19 +502,18 @@
     $('screen-result').scrollTop = 0;
 
     if (state.reachedEnd) {
-      $('resultTitle').textContent = `🎉 ${C.characterName}가 무사히 바다로 돌아갔어요!`;
+      $('resultTitle').textContent = `${C.characterName}가 무사히 바다로 돌아갔어요!`;
       $('resultMsg').textContent = `${L.name} 단계 완주! 정말 대단해요.`;
     } else {
       $('resultTitle').textContent = `${C.characterName}가 ${stop.short}에서 쉬고 있어요.`;
-      $('resultMsg').textContent = '다시 도와줄래? 💪';
+      $('resultMsg').textContent = '다시 도와줄래?';
     }
-    $('reachText').textContent = state.reachedEnd ? '🌊 바다까지 왔어요!' : `📍 ${stop.short}까지 왔어요!`;
+    $('reachText').innerHTML = state.reachedEnd ? `${ico('sea')} 바다까지 왔어요!` : `${ico('pin')} ${stop.short}까지 왔어요!`;
     renderMap($('resultMap'), state.reachedEnd ? n : state.stageIndex);
 
     const st = starsFor(passed);
     const maxStars = C.stars.reduce((m, r) => Math.max(m, r.stars), 0);
-    $('resultStars').innerHTML = '★'.repeat(st) + `<span class="off">${'★'.repeat(Math.max(0, maxStars - st))}</span>`
-      + `<span class="stars-label">별 ${st}개</span>`;
+    $('resultStars').innerHTML = `<span class="star-row">${starsHTML(st, maxStars)}</span><span class="stars-label">별 ${st}개</span>`;
     $('resultStars').setAttribute('aria-label', `별 ${st}개`);
 
     $('statScore').textContent = state.score;
@@ -528,9 +532,9 @@
     badge.hidden = !saved.isNew;
     badge.textContent = saved.isFirst ? '첫 기록!' : '신기록!';
     const best = Records.getBest(L.id);
-    $('bestText').textContent = saved.isNew && !saved.isFirst
-      ? `🏅 ${L.name} 신기록! (이전 최고 ${saved.prev.score}점)`
-      : `🏅 ${L.name} 최고 기록: ${best.score}점 (${best.date})`;
+    $('bestText').innerHTML = ico('trophy') + (saved.isNew && !saved.isFirst
+      ? ` ${L.name} 신기록! (이전 최고 ${saved.prev.score}점)`
+      : ` ${L.name} 최고 기록: ${best.score}점 (${best.date})`);
 
     // 다시 볼 문제(같은 문제는 한 번만, 최대 maxReview개)
     const seen = new Set();
@@ -542,16 +546,16 @@
     }).slice(0, C.maxReview);
     $('reviewList').innerHTML = review.length
       ? review.map((w) => `<li>${w.a} × ${w.b} = <span class="ans">${w.answer}</span><small>내 답: ${w.given}</small></li>`).join('')
-      : `<li class="none">${state.totalAnswered ? '틀린 문제가 없어요! 👏' : '푼 문제가 없어요.'}</li>`;
+      : `<li class="none">${state.totalAnswered ? '틀린 문제가 없어요!' : '푼 문제가 없어요.'}</li>`;
 
     const who = state.playerName || '(이름 없음)';
     $('gripLine').textContent = `[GRIP] ${who} · ${L.name} · 정답률 ${acc}% (${state.totalCorrect}/${state.totalAnswered}) · 도달: ${stop.name} (명소 ${passed}/${n}) · ${state.score}점 · ${date}`;
-    $('btnCopy').textContent = '📋 복사하기';
+    $('btnCopy').innerHTML = `${ico('copy')} 복사하기`;
   }
 
   function copyGrip() {
     const text = $('gripLine').textContent;
-    const ok = () => { $('btnCopy').textContent = '✅ 복사했어요'; };
+    const ok = () => { $('btnCopy').innerHTML = `${ico('check')} 복사했어요`; };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(ok, fallback);
     } else fallback();
@@ -567,20 +571,20 @@
 
   /* ── 소리 버튼 ─────────────────────────────── */
   const SOUND_MODES = {
-    all: { icon: '🎵', label: '음악과 효과음 켜짐 (누르면 음악 끄기)', toast: '🎵 음악 + 효과음' },
-    sfx: { icon: '🔊', label: '효과음만 켜짐 (누르면 모두 끄기)', toast: '🔊 효과음만' },
-    off: { icon: '🔇', label: '소리 꺼짐 (누르면 모두 켜기)', toast: '🔇 소리 끔' },
+    all: { icon: 'music', label: '음악과 효과음 켜짐 (누르면 음악 끄기)', toast: '음악 + 효과음' },
+    sfx: { icon: 'sound', label: '효과음만 켜짐 (누르면 모두 끄기)', toast: '효과음만' },
+    off: { icon: 'mute', label: '소리 꺼짐 (누르면 모두 켜기)', toast: '소리 끔' },
   };
   function updateSoundBtn(showToast) {
     const mode = Sound.mode();
     const info = SOUND_MODES[mode];
     const b = $('soundBtn');
-    b.textContent = info.icon;
+    b.innerHTML = ico(info.icon);
     b.classList.toggle('off', mode === 'off');
     b.setAttribute('aria-label', info.label);
     if (showToast) {
       const t = $('soundToast');
-      t.textContent = info.toast;
+      t.innerHTML = `${ico(info.icon)} ${info.toast}`;
       restartAnim(t, 'show');
     }
   }
