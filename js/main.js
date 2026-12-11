@@ -58,14 +58,15 @@
   /* ── 이미지(부캉이·장소 사진) 있으면 사용 ──────── */
   let hasCharImg = false;
   const photoOk = {};
+  const CHAR_IMG = C.characterImageWinter || C.characterImage;
   function charHTML() {
-    return hasCharImg ? `<img src="${C.characterImage}" alt="${C.characterName}" draggable="false">` : Scenes.character();
+    return hasCharImg ? `<img src="${CHAR_IMG}" alt="${C.characterName}" draggable="false">` : Scenes.character();
   }
   function refreshCharacters() { document.querySelectorAll('[data-char]').forEach((el) => { el.innerHTML = charHTML(); }); }
   function preloadAssets() {
     const img = new Image();
     img.onload = () => { hasCharImg = true; refreshCharacters(); };
-    img.src = C.characterImage;
+    img.src = CHAR_IMG;
     C.places.forEach((p, i) => {
       if (!p.photo) return;
       const im = new Image();

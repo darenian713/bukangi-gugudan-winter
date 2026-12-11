@@ -221,8 +221,7 @@ a.btn { text-decoration: none; }
 .hello:empty { display: none; }
 .level-grid {
   position: relative; z-index: 1;
-  display: grid; gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
   width: min(1100px, 100%); margin: 16px auto auto; padding: 0 20px 40px;
 }
 
@@ -230,16 +229,19 @@ a.btn { text-decoration: none; }
   --lv: var(--ice);
   border: var(--line) solid var(--ink); border-radius: var(--radius);
   background: linear-gradient(var(--lv) 0 14px, var(--ink) 14px 18px, #fff 18px);
-  padding: 30px 14px 18px; min-height: 190px;
+  flex: 1 1 190px; max-width: 290px;
+  padding: 30px 12px 18px; min-height: 190px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   box-shadow: var(--shadow);
   transition: transform .08s ease-out;
 }
-.level-card:nth-child(3n+1) { --lv: var(--ice); }
-.level-card:nth-child(3n+2) { --lv: var(--star); }
-.level-card:nth-child(3n+3) { --lv: var(--ribbon); }
+.level-card:nth-child(5n+1) { --lv: var(--ice); }
+.level-card:nth-child(5n+2) { --lv: var(--star); }
+.level-card:nth-child(5n+3) { --lv: var(--ribbon); }
+.level-card:nth-child(5n+4) { --lv: var(--ink); }
+.level-card:nth-child(5n+5) { background: repeating-linear-gradient(-45deg, var(--ribbon) 0 9px, #fff 9px 18px) top / 100% 14px no-repeat, linear-gradient(var(--ink) 14px 18px, #fff 18px); }
 .level-card:active { transform: scale(.97); }
-.level-card .lv-icon { display: flex; gap: 2px; font-size: 30px; color: #3B8FD9; }
+.level-card .lv-icon { display: flex; gap: 2px; font-size: 28px; color: #3B8FD9; }
 .level-card .lv-step { font-size: 15px; color: var(--ink-soft); font-weight: 800; }
 .level-card .lv-name { font-family: var(--font-title); font-weight: 700; font-size: 28px; }
 .level-card .lv-range { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -251,11 +253,11 @@ a.btn { text-decoration: none; }
 .level-card .lv-best:not(:empty) { background: var(--star-soft); border-radius: 999px; padding: 3px 10px; }
 /* 큰 화면(전자칠판): 카드와 글자를 키움 */
 @media (min-width: 1300px) and (min-height: 800px) {
-  .level-grid { width: min(1320px, 100%); gap: 28px; }
-  .level-card { min-height: 300px; gap: 10px; }
-  .level-card .lv-icon { font-size: 44px; }
+  .level-grid { width: min(1720px, 100%); gap: 24px; }
+  .level-card { min-height: 300px; gap: 10px; max-width: 320px; }
+  .level-card .lv-icon { font-size: 38px; }
   .level-card .lv-step { font-size: 20px; }
-  .level-card .lv-name { font-size: 42px; }
+  .level-card .lv-name { font-size: 38px; }
   .level-card .lv-range { font-size: 26px; }
   .level-card .lv-sub, .level-card .lv-best { font-size: 18px; }
   .hello { font-size: 24px; }

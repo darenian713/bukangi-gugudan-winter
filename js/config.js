@@ -10,22 +10,26 @@ window.GAME_CONFIG = {
   gameTitle: '부캉이의 부산 여행',
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
-  characterImage: 'assets/bukangi.png',
+  characterImage: 'assets/bukangi.png',                       // 실시간 대결(battle)이 쓰는 그림
+  characterImageWinter: 'assets/characters/bukangi.png',      // 혼자 하기(겨울판)가 쓰는 산타 모자 부캉이
   // 기록 저장 이름(기존 게임과 기록이 섞이지 않게 겨울판은 따로 저장)
   storageKey: 'bukangi-gugudan-winter',
 
-  /* ── 학습자 3단계(학교용: 초등 저·중·고학년) ────────────────────────────────────
+  /* ── 학습자 5단계(초등 저·중·고학년 + 중고등학생 + 성인) ──────────────────────────
    *  minDan~maxDan : 출제할 단 범위 (예: 2~9단)
    *  minMul~maxMul : 곱하는 수 범위 (× 1은 저학년만)
+   *  (정답이 가장 큰 문제는 19 × 9 = 171이라 입력은 3자리까지)
    *  perPlace      : 한 장소에서 맞혀야 하는 정답 수
    *  time          : 한 판 전체 시간(초)
    *  rangeLabel    : (선택) 카드에 보이는 범위 문구
-   *  (단계 카드의 눈꽃 아이콘 수는 단계 순서대로 1·2·3개로 자동으로 나옵니다.)
+   *  (단계 카드의 눈꽃 아이콘 수는 단계 순서대로 1~5개로 자동으로 나옵니다.)
    */
   levels: [
     { id: 'lv1', name: '초등 저학년', minDan: 2,  maxDan: 9,  minMul: 1, maxMul: 9, perPlace: 3, time: 75 },
     { id: 'lv2', name: '초등 중학년', minDan: 2,  maxDan: 9,  minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
     { id: 'lv3', name: '초등 고학년', minDan: 2,  maxDan: 15, minMul: 2, maxMul: 9, perPlace: 4, time: 60 },
+    { id: 'lv4', name: '중고등학생',  minDan: 11, maxDan: 19, minMul: 2, maxMul: 9, perPlace: 3, time: 60 },
+    { id: 'lv5', name: '성인',       minDan: 2,  maxDan: 19, minMul: 2, maxMul: 9, perPlace: 4, time: 50, rangeLabel: '2~19단 섞기' },
   ],
 
   /* ── 명소 5곳(순서대로 이동) ──────────────────────────
