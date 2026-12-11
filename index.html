@@ -55,17 +55,27 @@
     <div class="lights" aria-hidden="true"></div>
     <div class="full-bg" id="startBg"></div>
     <div class="start-card">
+      <div class="start-brand">
       <p class="school-mark" data-school></p>
-      <h1 class="title"><span class="title-sub">구구단</span><span data-title></span></h1>
+      <h1 class="title"><span data-start-title></span></h1>
+      <p class="ribbon start-ribbon"><svg class="ico star-deco" aria-hidden="true"><use href="#i-star"></use></svg><span data-start-ribbon></span><svg class="ico star-deco" aria-hidden="true"><use href="#i-star"></use></svg></p>
       <div class="hero-char" data-char></div>
-      <label class="name-label" for="playerName">이름을 적어주세요.</label>
-      <input id="playerName" type="text" maxlength="14" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="go">
-      <button type="button" class="btn primary big" id="btnStart">혼자 하기 <svg class="ico"><use href="#i-play"></use></svg></button>
-      <a class="btn big battle-link" href="battle/" aria-label="실시간 대결: 교실 TV와 태블릿으로 친구들과 함께"><svg class="ico"><use href="#i-users"></use></svg> 실시간 대결</a>
-      <details class="howto">
-        <summary>어떻게 하나요?</summary>
-        <p>구구단 답을 키패드로 누르고 <b>확인</b>! 정답을 모으면 부캉이가 부산 명소 5곳을 지나 바다로 돌아가요. 시간 안에 최대한 멀리 가 보세요.</p>
-      </details>
+      </div>
+      <div class="start-entry">
+      <form class="name-form" id="nameForm" novalidate autocomplete="off">
+        <label class="name-label" for="playerName">이름을 적어 주세요</label>
+        <input id="playerName" type="text" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="go" aria-describedby="nameHint" required>
+        <p class="name-hint" id="nameHint" aria-live="polite"></p>
+        <button type="submit" class="btn primary big" id="btnStart" aria-disabled="true">들어가기 <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      </form>
+      <div class="start-links">
+        <a class="text-link" href="battle/"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg> 실시간 대결</a>
+        <details class="howto">
+          <summary>어떻게 하나요?</summary>
+          <p>구구단 답을 키패드로 누르고 <b>확인</b>! 정답을 모으면 부캉이가 부산 명소 5곳을 지나 바다로 돌아가요. 시간 안에 최대한 멀리 가 보세요.</p>
+        </details>
+      </div>
+      </div>
     </div>
   </section>
 

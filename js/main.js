@@ -87,21 +87,57 @@
   function initBranding() {
     const mark = `${C.schoolName} · ${C.programName}`;
     document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = mark; });
-    document.querySelectorAll('[data-title]').forEach((el) => { el.textContent = C.gameTitle; });
-    document.title = `${C.gameTitle} – 구구단 | ${mark}`;
+    document.querySelectorAll('[data-start-title]').forEach((el) => { el.textContent = C.startTitle || C.gameTitle; });
+    document.querySelectorAll('[data-start-ribbon]').forEach((el) => { el.textContent = C.startRibbon || ''; });
+    document.title = `${C.startTitle || C.gameTitle} | ${mark}`;
+    $('playerName').maxLength = NAME_MAX;
     refreshCharacters();
   }
+  /* 이름: 꼭 적어야 들어갈 수 있음(1~nameMax자, 앞뒤 빈칸 지움). 공용 태블릿이라 저장하지 않음 */
+  const NAME_MAX = C.nameMax || 10;
+  function cleanName() { return [...$('playerName').value.trim().replace(/\s+/g, ' ')].slice(0, NAME_MAX).join(''); }
+  function updateStartBtn() {
+    const ok = cleanName().length > 0;
+    $('btnStart').setAttribute('aria-disabled', ok ? 'false' : 'true');
+    if (ok) setNameHint('');
+  }
+  function setNameHint(text) {
+    $('nameHint').textContent = text;
+    $('nameForm').classList.toggle('invalid', !!text);
+  }
+  function clearName() {
+    $('playerName').value = '';
+    setNameHint('');
+    updateStartBtn();
+  }
+  function tryEnter() {
+    const name = cleanName();
+    if (!name) {
+      setNameHint('이름을 적어 주세요');
+      restartAnim($('playerName'), 'shake');
+      $('playerName').focus();
+      return;
+    }
+    state.playerName = name;
+    $('playerName').value = name;
+    goLevelSelect();
+  }
   function goLevelSelect() {
-    state.playerName = $('playerName').value.trim();
     Sound.music('menu');
     $('playerName').blur();
     showScreen('level');
+  }
+  /* 부르는 말: 받침이 있으면 '아', 없으면 '야'(하늘아, 민수야). 한글이 아니면 붙이지 않음 */
+  function callName(name) {
+    const code = name.charCodeAt(name.length - 1) - 0xAC00;
+    if (code < 0 || code > 11171) return `${name},`;
+    return `${name}${code % 28 ? '아' : '야'},`;
   }
 
   /* ── 단계 선택 ─────────────────────────────── */
   function rangeText(lv) { return lv.rangeLabel || `${lv.minDan}~${lv.maxDan}단`; }
   function renderLevels() {
-    $('helloText').textContent = state.playerName ? `${state.playerName}, 반가워요! 어느 단계로 떠나 볼까요?` : '어느 단계로 떠나 볼까요?';
+    $('helloText').textContent = state.playerName ? `${callName(state.playerName)} 어느 길로 떠날까?` : '어느 길로 떠날까?';
     $('levelGrid').innerHTML = C.levels.map((lv, i) => {
       const best = Records.getBest(lv.id);
       return `<button type="button" class="level-card" data-idx="${i}"
@@ -592,8 +628,8 @@
 
   /* ── 이벤트 연결 ───────────────────────────── */
   function bind() {
-    $('btnStart').addEventListener('click', goLevelSelect);
-    $('playerName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); goLevelSelect(); } });
+    $('nameForm').addEventListener('submit', (e) => { e.preventDefault(); tryEnter(); });
+    $('playerName').addEventListener('input', updateStartBtn);
     $('btnLevelBack').addEventListener('click', () => showScreen('start'));
     $('levelGrid').addEventListener('click', (e) => {
       const card = e.target.closest('.level-card');
@@ -601,12 +637,12 @@
     });
     $('btnRetry').addEventListener('click', () => startLevel(state.level));
     $('btnChangeLevel').addEventListener('click', () => showScreen('level'));
-    $('btnHome').addEventListener('click', () => showScreen('start'));
+    $('btnHome').addEventListener('click', () => { clearName(); showScreen('start'); });
     $('btnCopy').addEventListener('click', copyGrip);
     $('btnPause').addEventListener('click', openPause);
     $('btnResume').addEventListener('click', resumeGame);
     $('btnPauseLevel').addEventListener('click', () => quitGame('level'));
-    $('btnPauseHome').addEventListener('click', () => quitGame('start'));
+    $('btnPauseHome').addEventListener('click', () => { clearName(); quitGame('start'); });
     $('screen-ending').addEventListener('pointerdown', skipEnding);
     $('soundBtn').addEventListener('click', (e) => { e.stopPropagation(); Sound.cycle(); updateSoundBtn(true); });
     $('soundBtn').addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -636,4 +672,5 @@
   preloadAssets();
   updateSoundBtn();
   bind();
+  clearName();
 })();

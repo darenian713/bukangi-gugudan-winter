@@ -122,7 +122,6 @@ h1, h2, h3 { font-family: var(--font-title); font-weight: 700; margin: 0; letter
 .btn.primary:active { background: #F5C518; }
 .btn.big { font-size: 26px; width: 100%; padding: 12px 24px; min-height: 64px; }
 a.btn { text-decoration: none; }
-.battle-link { background: #fff; }
 .btn.small { font-size: 18px; min-height: 48px; padding: 6px 16px; }
 .btn:focus-visible, .key:focus-visible, .level-card:focus-visible, .sound-btn:focus-visible, .pause-btn:focus-visible {
   outline: 4px solid var(--ribbon); outline-offset: 3px;
@@ -185,28 +184,45 @@ a.btn { text-decoration: none; }
   display: flex; flex-direction: column; align-items: center; gap: 12px;
   text-align: center;
 }
-.start-card .school-mark { font-size: 15px; background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px; }
-.title { font-size: clamp(32px, 7vw, 46px); line-height: 1.15; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.title-sub {
-  font-size: .5em; color: var(--ink); background: var(--star); text-shadow: none;
-  border: var(--line-thin) solid var(--ink); border-radius: 999px; padding: 4px 16px 2px;
+.start-brand, .start-entry { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+/* 키가 낮은 가로 태블릿: 왼쪽 제목·부캉이, 오른쪽 이름 입력 */
+@media (orientation: landscape) and (max-height: 700px) {
+  .start-card { width: min(780px, calc(100% - 32px)); flex-direction: row; align-items: center; gap: 26px; margin: 48px auto 16px; padding: 20px 26px; }
+  .start-brand { flex: 1.1; }
+  .start-entry { flex: 1; }
+  .hero-char { width: 128px; height: 144px; }
 }
-.hero-char { width: 130px; height: 146px; animation: bob 1.8s ease-in-out infinite; }
+.start-card .school-mark { font-size: 15px; background: var(--ink); color: #fff; padding: 6px 14px; border-radius: 999px; }
+.title { font-size: clamp(38px, 8vw, 54px); line-height: 1.1; margin-top: 2px; }
+.start-ribbon { font-size: clamp(18px, 3.6vw, 23px); margin: -2px 0 0; display: inline-flex; align-items: center; gap: .45em; }
+.star-deco { fill: var(--star); stroke: var(--ink); stroke-width: 1.6; font-size: .9em; }
+.hero-char { width: 150px; height: 168px; animation: bob 1.8s ease-in-out infinite; }
 .hero-char svg, .hero-char img, .char svg, .char img, .map-owl svg, .map-owl img, .ending-char svg, .ending-char img {
   width: 100%; height: 100%; display: block; object-fit: contain;
 }
-.name-label { font-weight: 700; font-size: 18px; }
-.name-label small { color: var(--ink-soft); font-weight: normal; }
+.name-form { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.name-label { font-family: var(--font-title); font-weight: 700; font-size: 19px; }
 #playerName {
-  width: 100%; font-family: var(--font-body); font-weight: 600; font-size: 22px; padding: 12px 14px; text-align: center;
+  width: 100%; font-family: var(--font-body); font-weight: 700; font-size: 24px; padding: 12px 14px; text-align: center;
   border: var(--line-thin) solid var(--ink); border-radius: 18px; outline: none; color: var(--ink);
   background: var(--ice-soft);
 }
 #playerName::placeholder { color: #8FA0C8; font-weight: 500; }
 #playerName:focus { background: #fff; box-shadow: 0 0 0 4px var(--star); }
+#playerName.shake { animation: shake .4s; }
+.name-form.invalid #playerName { border-color: var(--ribbon); box-shadow: 0 0 0 4px #E5333F40; }
+.name-hint { margin: 0; min-height: 1.3em; font-size: 16px; font-weight: 800; color: var(--ribbon-dark); }
+.name-hint:empty { min-height: 0; margin-top: -8px; }
+.btn[aria-disabled="true"] { background: var(--star-soft); color: #8F98B8; border-color: #8F98B8; box-shadow: none; }
+.btn[aria-disabled="true"]:active { transform: none; }
+.start-links { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 4px 18px; }
+.text-link {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px;
+  font-weight: 800; font-size: 16px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
+}
 .howto { font-size: 16px; color: var(--ink-soft); }
-.howto summary { cursor: pointer; padding: 6px; font-weight: 700; }
-.howto p { margin: 6px 0 0; line-height: 1.55; }
+.howto summary { cursor: pointer; padding: 6px; min-height: 40px; display: flex; align-items: center; font-weight: 800; color: var(--ink); }
+.howto p { margin: 2px 0 6px; line-height: 1.55; text-align: center; }
 
 /* ── 2. 단계 선택 ─────────────────────────── */
 #screen-level { flex-direction: column; overflow-y: auto; padding-bottom: 24px; }
@@ -251,17 +267,6 @@ a.btn { text-decoration: none; }
   font-size: 14px; font-weight: 800; color: var(--ink);
 }
 .level-card .lv-best:not(:empty) { background: var(--star-soft); border-radius: 999px; padding: 3px 10px; }
-/* 큰 화면(전자칠판): 카드와 글자를 키움 */
-@media (min-width: 1300px) and (min-height: 800px) {
-  .level-grid { width: min(1720px, 100%); gap: 24px; }
-  .level-card { min-height: 300px; gap: 10px; max-width: 320px; }
-  .level-card .lv-icon { font-size: 38px; }
-  .level-card .lv-step { font-size: 20px; }
-  .level-card .lv-name { font-size: 38px; }
-  .level-card .lv-range { font-size: 26px; }
-  .level-card .lv-sub, .level-card .lv-best { font-size: 18px; }
-  .hello { font-size: 24px; }
-}
 /* ── 3. 게임 화면 ─────────────────────────── */
 #screen-game { flex-direction: column; }
 .game-top {
@@ -451,7 +456,7 @@ a.btn { text-decoration: none; }
 .pause-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pause-row .btn { padding: 8px 10px; font-size: 19px; }
 
-/* 가로 화면(태블릿 가로·크롬북·전자칠판): 키패드를 오른쪽에 */
+/* 가로 화면(태블릿 가로): 키패드를 오른쪽에 */
 @media (orientation: landscape) and (min-width: 700px) {
   .game-body { flex-direction: row; align-items: stretch; gap: 14px; }
   .keypad { width: min(38vw, 480px); max-width: none; margin: 0; align-content: center; }

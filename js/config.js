@@ -7,7 +7,10 @@ window.GAME_CONFIG = {
   /* ── 학교·프로그램 표시 ───────────────────────────── */
   schoolName: '금곡초등학교',
   programName: 'GRIP',
-  gameTitle: '부캉이의 부산 여행',
+  gameTitle: '부캉이의 부산 여행',   // 실시간 대결 화면 제목·브라우저 탭 이름
+  startTitle: '부캉이 구구단',      // 시작 화면 큰 제목
+  startRibbon: '겨울 부산 여행',    // 제목 아래 빨간 리본 글자
+  nameMax: 10,                      // 이름 최대 글자 수(이름은 꼭 적어야 들어갈 수 있음)
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
   characterImage: 'assets/bukangi.png',                       // 실시간 대결(battle)이 쓰는 그림
