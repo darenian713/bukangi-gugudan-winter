@@ -5,6 +5,16 @@
 > **태블릿 전용**으로 맞췄습니다(아이패드·갤럭시탭 세로·가로). 첫 화면에서 이름을 적고 시작하며, 아래 작은 글씨로 **실시간 대결**(교실 TV + 학생 태블릿, 9장)에도 갈 수 있습니다.
 > 원래(여름) 게임은 `bukangi-gugudan` 저장소와 그 사이트에 그대로 있습니다. 이 겨울판은 **새 사이트**로 따로 올립니다(6장).
 
+## 접속 주소
+
+| 화면 | 주소 |
+| --- | --- |
+| 혼자 하기(학생 태블릿) | https://bukangi-winter.netlify.app |
+| 실시간 대결 – 교실 TV | https://bukangi-winter.netlify.app/battle/host.html |
+| 실시간 대결 – 학생 | https://bukangi-winter.netlify.app/battle/join.html (TV의 QR로 들어가도 됨) |
+
+Netlify가 GitHub 저장소 `bukangi-gugudan-winter`의 `winter-redesign` 브랜치를 자동으로 올립니다. Firebase 승인된 도메인에 `bukangi-winter.netlify.app`을 추가해 두었습니다.
+
 아기 상어 부캉이가 구구단 문제를 풀며 눈 덮인 부산 명소 5곳(감천문화마을 → 자갈치시장 → 부산타워 → 광안대교 → 해운대)을 지나 바다로 돌아가는 터치형 구구단 게임입니다.
 서버 없이 동작하는 정적 웹앱(HTML·CSS·JavaScript)입니다.
 
