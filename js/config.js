@@ -11,8 +11,8 @@ window.GAME_CONFIG = {
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
   characterImage: 'assets/bukangi.png',
-  // 기록 저장 이름(부산교육 한마당용과 기록이 섞이지 않게 따로 저장)
-  storageKey: 'bukangi-gugudan-school',
+  // 기록 저장 이름(기존 게임과 기록이 섞이지 않게 겨울판은 따로 저장)
+  storageKey: 'bukangi-gugudan-winter',
 
   /* ── 학습자 3단계(학교용: 초등 저·중·고학년) ────────────────────────────────────
    *  minDan~maxDan : 출제할 단 범위 (예: 2~9단)
