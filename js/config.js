@@ -17,6 +17,9 @@ window.GAME_CONFIG = {
    *  christmas : true면 트리·꼬마전구·리스 같은 크리스마스 장식을 함께 그림 */
   season: 'winter',
   christmas: true,
+  effects: {
+    snowflakes: 40,      // 화면에 내리는 눈송이 수(느린 태블릿이면 20 정도로 줄이기)
+  },
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
   characterImage: 'assets/bukangi.png',                       // 실시간 대결(battle)이 쓰는 그림

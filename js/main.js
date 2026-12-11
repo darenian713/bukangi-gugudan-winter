@@ -50,6 +50,12 @@
   /* 선 아이콘(index.html 맨 위 아이콘 모음) */
   const ico = (name, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
   const placeIco = (p) => ico(p.scene || 'sea');
+  const WINTER = SCENE_OPTS.season === 'winter';
+  /* '김하늘과', '민수와'(받침이 있으면 '과') */
+  function withName(name) {
+    const code = name.charCodeAt(name.length - 1) - 0xAC00;
+    return `${name}${code >= 0 && code <= 11171 && code % 28 ? '과' : '와'}`;
+  }
   function starsHTML(on, total) {
     let h = '';
     for (let i = 0; i < total; i++) h += ico('star', i < on ? 'star on' : 'star');
@@ -82,6 +88,7 @@
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + name));
     if (name === 'level') renderLevels();
     window.scrollTo(0, 0);
+    Snow.refresh();
   }
 
   /* ── 시작 화면 ─────────────────────────────── */
@@ -157,8 +164,16 @@
   function renderMap(el, idx) {
     const pts = stops();
     const n = pts.length - 1;
-    el.innerHTML = `<div class="map-track">
-      <div class="map-line"><div class="map-line-fill"></div></div>
+    let bulbs = '';
+    if (WINTER) {
+      const per = 3;
+      for (let i = 0; i < n; i++) for (let j = 1; j <= per; j++) {
+        const pos = (i + j / (per + 1)) / n;
+        bulbs += `<span class="map-bulb" data-pos="${pos.toFixed(4)}" style="left:${(pos * 100).toFixed(2)}%;--c:${['#FF4D5E', '#FFD43B', '#3DDC84', '#3BA7FF', '#FF7AC8'][(i * per + j) % 5]}"></span>`;
+      }
+    }
+    el.innerHTML = `<div class="map-track${WINTER ? ' lit' : ''}">
+      <div class="map-line"><div class="map-line-fill"></div></div>${bulbs}
       ${pts.map((p, i) => `<div class="map-node" style="left:${(i / n) * 100}%"><span class="map-dot">${placeIco(p)}${ico('check', 'map-check')}</span><span class="map-name">${p.short}</span></div>`).join('')}
       <div class="map-owl" data-char>${charHTML()}</div>
     </div>`;
@@ -171,6 +186,7 @@
       node.classList.toggle('current', i === idx);
     });
     el.querySelector('.map-line-fill').style.width = `${(idx / n) * 100}%`;
+    el.querySelectorAll('.map-bulb').forEach((b) => b.classList.toggle('on', Number(b.dataset.pos) < idx / n));
     el.querySelector('.map-owl').style.left = `${(idx / n) * 100}%`;
     const p = stops()[Math.min(idx, n)];
     el.setAttribute('aria-label', `여행 지도: 지금 ${p.name}`);
@@ -330,12 +346,13 @@
       state.score += S.comboBonus;
       state.comboBonusTotal += S.comboBonus;
       const c = $('comboText');
-      c.innerHTML = `${ico('star')} ${state.combo}연속 정답! +${S.comboBonus}`;
+      c.innerHTML = `${ico(WINTER && SCENE_OPTS.christmas ? 'gift' : 'star', 'combo-ico')} ${state.combo}연속 정답! +${S.comboBonus}`;
       restartAnim(c, 'show');
       Sound.play('combo');
     }
     state.correctAtPlace++;
     $('answerBox').classList.add('ok');
+    Snow.sparkle($('answerBox'));
     showFeedback('ok', `${ico('circle')} 정답!`);
     Sound.play('correct');
     charReact('happy');
@@ -390,6 +407,7 @@
       const a = $('arriveText');
       a.textContent = `${p.short} 도착!`;
       restartAnim(a, 'show');
+      Snow.flashLights();
       wrapEl.className = 'char-wrap enter-start';
       void wrapEl.offsetWidth;
       wrapEl.className = 'char-wrap enter';
@@ -410,6 +428,7 @@
     timerWasRunning = GameTimer.isRunning();
     GameTimer.pause();
     Sound.musicPause();
+    Snow.pause();
     $('pauseMenu').hidden = false;
     $('btnResume').focus();
   }
@@ -418,6 +437,7 @@
     paused = false;
     $('pauseMenu').hidden = true;
     Sound.musicResume();
+    Snow.resume();
     if (timerWasRunning) GameTimer.resume();
     const fns = heldWhilePaused;
     heldWhilePaused = [];
@@ -425,6 +445,7 @@
   }
   function quitGame(to) {
     paused = false;
+    Snow.resume();
     $('pauseMenu').hidden = true;
     $('countdown').hidden = true;
     state.phase = 'ended';
@@ -473,8 +494,12 @@
     mover.innerHTML = `<div class="ending-char" data-char>${charHTML()}</div>`;
     void mover.offsetWidth;
     mover.style.animation = '';
+    restartAnim($('endingLights'), 'on');
     const msg = $('endingMsg');
-    msg.innerHTML = `${C.characterName}가 무사히<br>바다로 돌아갔어요!`;
+    msg.classList.toggle('winter', WINTER);
+    msg.innerHTML = WINTER
+      ? `<span class="ribbon end-ribbon">바다에 도착!</span><span class="end-band">${withName(state.playerName)} ${C.characterName}가<br>부산 겨울 여행을 끝냈어요!</span>`
+      : `${C.characterName}가 무사히<br>바다로 돌아갔어요!`;
     msg.style.animation = 'none';
     void msg.offsetWidth;
     msg.style.animation = '';
@@ -500,11 +525,12 @@
   function skipEnding() { if (currentScreen === 'ending' && endingCanSkip) endEnding(); }
 
   function confetti() {
-    const colors = ['#FF5252', '#FFD740', '#69F0AE', '#40C4FF', '#E040FB', '#FF8A65', '#1E88E5'];
+    const colors = WINTER ? ['#FF4D5E', '#FFD43B', '#3DDC84', '#3BA7FF', '#FFFFFF', '#FF7AC8', '#FFFFFF']
+      : ['#FF5252', '#FFD740', '#69F0AE', '#40C4FF', '#E040FB', '#FF8A65', '#1E88E5'];
     const frag = document.createDocumentFragment();
     for (let i = 0; i < 90; i++) {
       const d = document.createElement('div');
-      d.className = 'confetti';
+      d.className = 'confetti' + (WINTER && i % 3 === 0 ? ' snowy' : '');
       d.style.left = `${Math.random() * 100}vw`;
       d.style.background = colors[i % colors.length];
       d.style.animationDuration = `${2.4 + Math.random() * 2}s`;
@@ -674,4 +700,5 @@
   updateSoundBtn();
   bind();
   clearName();
+  Snow.init();
 })();

@@ -586,6 +586,82 @@ a.btn { text-decoration: none; }
   .result-btns { grid-template-columns: 1fr; }
 }
 
+/* ── 겨울 연출(js/snow.js) ─────────────────── */
+.snow-layer { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+/* 정답 반짝임: 노란 별과 흰 눈꽃 */
+.sparkle {
+  position: fixed; z-index: 55; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none;
+  filter: drop-shadow(0 0 1.5px var(--ink));
+  background: var(--star); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: sparkle .75s ease-out forwards;
+}
+.sparkle.flake { background: #fff; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; clip-path: none; box-shadow: 0 0 6px #fff, 0 0 2px var(--ink); }
+@keyframes sparkle {
+  0% { transform: translate(0, 0) scale(.3) rotate(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(90deg); opacity: 0; }
+}
+/* 위쪽 꼬마전구가 한 번 촤르르 */
+.lights::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent 0, #FFFFFFCC 6%, transparent 12%) no-repeat;
+  background-size: 200% 100%; mix-blend-mode: screen;
+}
+.lights.flash { animation: lightsGlow .9s ease-out; }
+.lights.flash::after { animation: lightsSweep .9s ease-out; }
+@keyframes lightsGlow { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) drop-shadow(0 0 6px #FFD43B); } }
+@keyframes lightsSweep { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -20% 0; } }
+/* 엔딩: 꼬마전구가 왼쪽부터 한 칸씩 켜짐 */
+.ending-lights { z-index: 3; clip-path: inset(0 100% 0 0); }
+.ending-lights.on { animation: lightsOn 1.4s steps(14) .2s forwards; }
+@keyframes lightsOn { to { clip-path: inset(0 0 0 0); } }
+/* 엔딩 불꽃놀이(scenes.js의 .fw) */
+.fw { opacity: 0; transform: scale(.2); }
+#screen-ending.active .fw { animation: fwPop 2.4s ease-out infinite; }
+#screen-ending.active .fw2 { animation-delay: 1.1s; }
+#screen-ending.active .fw3 { animation-delay: 1.6s; }
+#screen-ending.active .fw4 { animation-delay: 2s; }
+#screen-ending.active .fw5 { animation-delay: 1.35s; }
+#screen-ending.active .fw1 { animation-delay: .8s; }
+@keyframes fwPop { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: 1; } 55% { opacity: 1; transform: scale(1); } 85%, 100% { opacity: 0; transform: scale(1.08); } }
+/* 자갈치 어묵 김 */
+.steam { animation: steam 2.4s ease-in-out infinite; }
+.steam:nth-of-type(2n) { animation-delay: .8s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateY(-8px); } }
+/* 콤보 선물상자 */
+.combo .combo-ico { fill: var(--ribbon); stroke: var(--ink); stroke-width: 1.8; }
+.combo.show .combo-ico { animation: giftPop .6s ease-out; transform-origin: 50% 80%; }
+@keyframes giftPop { 0% { transform: scale(.3) rotate(-20deg); } 50% { transform: scale(1.35) rotate(12deg); } 75% { transform: rotate(-8deg); } 100% { transform: none; } }
+/* 지도 진행바: 명소를 잇는 꼬마전구 줄 */
+.map-track.lit .map-line { height: 3px; top: 38px; border: none; background: var(--ink); border-radius: 2px; }
+.map-track.lit .map-line-fill { display: none; }
+.map-bulb {
+  position: absolute; top: 40px; width: 9px; height: 12px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%;
+  background: #C9D3E6; border: 1.5px solid var(--ink); transition: background .3s, box-shadow .3s;
+}
+.map-bulb.on { background: var(--c); box-shadow: 0 0 8px var(--c), 0 0 3px var(--c); }
+@media (max-height: 520px) and (orientation: landscape) {
+  .map-track.lit .map-line { top: 25px; }
+  .map-bulb { top: 27px; }
+}
+@media (max-width: 420px) {
+  .map-track.lit .map-line { top: 35px; }
+  .map-bulb { top: 37px; }
+}
+/* 엔딩 문구: 빨간 리본 + 노란 띠 */
+.ending-msg.winter {
+  background: none; border: none; box-shadow: none; padding: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.end-ribbon { font-size: clamp(28px, 5.4vw, 54px); padding: .2em 1.1em .14em; }
+.end-band {
+  display: block; background: var(--star); color: var(--ink); border: var(--line) solid var(--ink); border-radius: 999px;
+  padding: .45em 1.2em .35em; font-size: clamp(19px, 3.4vw, 34px); line-height: 1.35; box-shadow: var(--shadow);
+}
+@media (max-height: 700px) { .ending-msg.winter { top: 58%; } }
+.confetti.snowy { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 4px #fff; }
+#screen-ending .sky-icon { box-shadow: 0 0 0 5px #FFD43B88, 0 0 26px 6px #FFE58F99; }
+
 /* ── 애니메이션 ───────────────────────────── */
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5%); } }
 @keyframes jump { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-20%) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
@@ -617,5 +693,8 @@ a.btn { text-decoration: none; }
 @keyframes fall { to { transform: translateY(112vh) rotate(720deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .char, .hero-char, .ending-char, .timer.danger .timer-text, .badge { animation: none !important; }
+  .char, .hero-char, .ending-char, .timer.danger .timer-text, .badge, .steam, .combo-ico, .lights.flash, .lights.flash::after { animation: none !important; }
+  #screen-ending.active .fw { animation: none !important; opacity: 1; transform: none; }
+  .ending-lights { clip-path: none; animation: none !important; }
+  .sparkle, .confetti { display: none; }
 }
