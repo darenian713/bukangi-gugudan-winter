@@ -22,7 +22,7 @@ window.GAME_CONFIG = {
   },
   characterName: '부캉이',
   // 캐릭터 이미지(배경 투명 PNG). 파일이 없으면 그림으로 그린 임시 부캉이가 나옵니다.
-  characterImage: 'assets/bukangi.png',                       // 실시간 대결(battle)이 쓰는 그림
+  characterImage: 'assets/characters/bukangi.png',            // 실시간 대결(battle)이 쓰는 그림: 산타 모자 부캉이
   characterImageWinter: 'assets/characters/bukangi.png',      // 혼자 하기(겨울판)가 쓰는 산타 모자 부캉이
   // 기록 저장 이름(기존 게임과 기록이 섞이지 않게 겨울판은 따로 저장)
   storageKey: 'bukangi-gugudan-winter',

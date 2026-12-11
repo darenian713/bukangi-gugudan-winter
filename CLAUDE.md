@@ -18,6 +18,6 @@
 - **예외 1 — 서버·DB**: `battle/`만 Firebase(Realtime Database + 익명 로그인)를 쓴다. 혼자 하기(`index.html`, `js/`)는 계속 서버·DB 없이 동작해야 한다.
 - **예외 2 — `<script type="module">`**: Firebase SDK(v10 모듈) 때문에 `battle/js/*.js`만 모듈을 쓴다. 대결은 인터넷 주소에서만 동작하므로 파일로 여는 제약과 상관없다. `file://`로 열면 `battle/js/file-guard.js`(일반 script)가 안내를 띄운다. 혼자 하기 파일에는 모듈을 쓰지 않는다.
 - **설정값은 여전히 `js/config.js`**: 대결 설정은 `GAME_CONFIG.battle`에, 학교 이름·명소·캐릭터는 혼자 하기와 같은 값을 그대로 읽는다(`battle/js/game-config.js`는 읽기만 하는 어댑터). Firebase 연결 값만 `js/firebase-config.js`에 둔다.
-- **그림 재사용**: 부캉이·명소 그림은 `js/scenes.js`(`Scenes.character(colors)`, `Scenes.render(scene)`)와 `assets/`를 쓴다. `Scenes.character()`를 인자 없이 부르면 원래 그림과 똑같아야 한다.
+- **그림 재사용**: 부캉이·명소 그림은 `js/scenes.js`(`Scenes.character(colors)`, `Scenes.render(scene)`)와 `assets/`를 쓴다. `Scenes.character()`를 인자 없이 부르면 원래 그림과 똑같아야 한다. 단, 겨울판(`season: 'winter'` + `christmas`)에서는 산타 모자만 더해진다(대결 학생 부캉이 포함).
 - **TV가 심판**: 판정·이동·순위는 TV 브라우저가 한다. 학생은 `answers/{key}`만 쓴다. 보안 규칙은 `battle/database.rules.json`(24시간 정리 기준 86400000은 `game-config.js`의 `ROOM_TTL_MS`와 맞춘다).
 - 개발·테스트 도구는 `dev/`에만 둔다(npm 사용 가능, 배포에는 필요 없음).

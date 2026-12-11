@@ -90,7 +90,7 @@ bukangi-gugudan-winter/
 | 성인 | 2~19단 섞기 × 2~9 | 4 | 50초 |
 
 > 따옴표(`' '`)와 쉼표(`,`)를 지우지 않도록 주의하세요. 화면이 하얗게 나오면 마지막에 고친 줄의 따옴표·쉼표를 확인하세요.
-> `places`의 `icon`(이모지)과 `characterImage`는 **실시간 대결**이 쓰는 값이라 그대로 두세요. 혼자 하기 화면은 직접 그린 아이콘을 씁니다.
+> `places`의 `icon`(이모지)은 **실시간 대결**이 쓰는 값이라 그대로 두세요. `characterImage`는 실시간 대결의 부캉이 그림입니다. 혼자 하기 화면은 직접 그린 아이콘을 씁니다.
 
 장소 그림 종류(`scene`)는 `gamcheon`, `jagalchi`, `tower`, `gwangan`, `haeundae` 중에서 고를 수 있고, 목록에 없는 값이면 기본 하늘·언덕 그림이 나옵니다.
 
@@ -150,7 +150,7 @@ bukangi-gugudan-winter/
 - [x] '동작 줄이기' 설정이면 눈·반짝이·흔들림이 멈춘다
 - [x] 화면에 이모지가 하나도 없다(모두 직접 그린 아이콘)
 - [x] config.js 숫자만 바꿔 제한 시간·장소·눈 양·계절을 바꿀 수 있다(`season: 'summer'`면 원래 그림)
-- [x] 실시간 대결(`battle/`)은 원래와 똑같이 동작한다(파일·여름 그림 그대로)
+- [x] 실시간 대결(`battle/` 파일은 그대로)도 산타 모자 부캉이로 나온다
 
 ## 9. 실시간 대결 (교실 TV + 학생 태블릿)
 
@@ -213,7 +213,7 @@ bukangi-gugudan-winter/
 | 별명 길이, 비밀번호 잠금 | `battle.nameMax`, `pinFailLimit`, `pinLockSec` | 6글자, 5번, 30초 |
 
 - 명소·학교 이름·부캉이 그림은 혼자 하기 설정(`places`, `schoolName`, `characterImage`)을 그대로 씁니다. `assets/stages/stage1.jpg`~를 넣으면 대결 지도 카드도 사진으로 바뀝니다.
-- `assets/bukangi.png`를 넣으면 **부캉이팀 대표**가 그 그림으로 나옵니다. 학생 한 명 한 명은 색으로 구분해야 해서 그림 부캉이를 몸 색만 바꿔 씁니다.
+- 겨울판은 `characterImage`가 `assets/characters/bukangi.png`(산타 모자 부캉이)라서 대결 첫 화면과 **부캉이팀 대표**가 그 그림으로 나옵니다. 학생 한 명 한 명은 색으로 구분해야 해서 코드로 그린 부캉이를 몸 색만 바꿔 쓰는데, 겨울판에서는 여기에도 **산타 모자**가 씌워집니다(`christmas: false`면 모자 없음).
 - 온달이 그림은 아직 없어서 온달이팀은 주황색 부캉이로 나옵니다. 그림이 생기면 `assets/ondal.png`로 넣고 `teams`의 두 번째 줄을 `image: 'assets/ondal.png'`로 바꾸세요.
 
 ### 9-5. 교실 TV 배경음악

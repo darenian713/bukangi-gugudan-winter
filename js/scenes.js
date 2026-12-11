@@ -471,10 +471,21 @@ const Scenes = (() => {
 
   const WINTER = { gamcheon: gamcheonW, jagalchi: jagalchiW, tower: towerW, gwangan: gwanganW, haeundae: haeundaeW, ending: endingW };
 
-  /* 임시 부캉이(아기 상어). assets/bukangi.png를 넣으면 자동으로 그 이미지로 바뀜
+  /* 코드로 그린 부캉이(아기 상어). 그림 파일(characterImage)이 있으면 그 이미지를 먼저 씀
    *  colors: (선택) 실시간 대결에서 학생마다 몸 색을 다르게 할 때 { body, dark, mid, light }
    *          비우면 원래 파란 부캉이 그대로 */
+  /* 겨울판 크리스마스(config season 'winter' + christmas)면 산타 모자를 씌움. 실시간 대결 학생 부캉이도 같이 바뀜 */
+  const SANTA_HAT = `<path d="M29 32 Q34 8 58 6 Q76 6 84 20 Q78 16 72 18 Q70 26 71 31Z" fill="#E5333F"/>
+<path d="M58 6 Q70 7 76 14 Q68 12 62 16Z" fill="#B81F2C" opacity=".55"/>
+<circle cx="85" cy="21" r="7" fill="#fff" stroke="#DCE7F2" stroke-width="1.2"/>
+<path d="M25 33 Q50 22 75 31 Q77 36 74 40 Q50 31 27 41 Q22 38 25 33Z" fill="#fff" stroke="#DCE7F2" stroke-width="1.2"/>`;
+  function wantsHat() {
+    const C = typeof GAME_CONFIG !== 'undefined' ? GAME_CONFIG : {};
+    return C.season === 'winter' && C.christmas !== false;
+  }
+
   function character(colors = {}) {
+    const hat = wantsHat() ? SANTA_HAT : '';
     const body = colors.body || '#4FA8EC', dark = colors.dark || '#2F7FC9';
     const mid = colors.mid || '#3B93DC', light = colors.light || '#6CBBF3';
     return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="부캉이">
@@ -495,7 +506,7 @@ const Scenes = (() => {
 <path d="M45 75 Q50 71 55 75 Q50 77.5 45 75Z" fill="#FF9AAA"/>
 <path d="M39 62.2 l2.6 4 l2.6 -3.6 l2.6 4 l2.6 -3.8 l2.6 3.8 l2.6 -4 l2.6 3.6 l2.6 -4 Z" fill="#fff"/>
 <ellipse cx="50" cy="88" rx="9" ry="4" fill="#fff" opacity=".6"/>
-</svg>`;
+${hat}</svg>`;
   }
 
   return {
