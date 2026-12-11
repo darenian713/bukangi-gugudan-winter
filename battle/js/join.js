@@ -1,7 +1,7 @@
 // 학생 화면: 방 번호 → 이름·비밀번호 → 문제 풀기. 학생은 답만 보내고 판정은 TV가 합니다.
 import { initFirebase, ensureAuth, serverNow, isConfigured } from './fb.js';
 import { ref, get, set, onValue, onDisconnect, serverTimestamp } from './fb-sdk.js';
-import { NAME_MAX, PIN_FAIL_LIMIT, PIN_LOCK_SEC, PLAYER_COLORS, TEAM_PRESETS, MAX_DIGITS, SCHOOL_MARK } from './game-config.js';
+import { NAME_MAX, PIN_FAIL_LIMIT, PIN_LOCK_SEC, PLAYER_COLORS, TEAM_PRESETS, MAX_DIGITS, SCHOOL_MARK, CHARACTER_IMAGE } from './game-config.js';
 import { rankPlayers, rankTeams, accuracy, arrivalStatus } from './referee.js';
 import {
   $, show, normalizeName, charLength, toNameKey, fromNameKey, pinHash, escapeHtml, charBadge, sfx, vibrate,
@@ -11,7 +11,8 @@ const SS_SESSION = 'bukangi.battle.session';
 const { db } = initFirebase('student');
 $('#nameMax').textContent = NAME_MAX;
 document.querySelectorAll('[data-school]').forEach((el) => { el.textContent = SCHOOL_MARK; });
-$('#heroChar').innerHTML = charBadge({}, 110);
+// 첫 화면: 아직 색이 정해지기 전이라 부캉이 그림(characterImage)을 그대로, 없으면 그린 부캉이
+$('#heroChar').innerHTML = CHARACTER_IMAGE ? `<img src="${escapeHtml(CHARACTER_IMAGE)}" alt="부캉이">` : charBadge({}, 110);
 
 let uid = null;
 let code = null;
